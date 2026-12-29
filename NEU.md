@@ -1,0 +1,4 @@
+- Eine Leiste für Etagen und Funktionen, am Handy unten, am Tablet oben, hell und dunkel nach Theme
+- Einheitliche Hauszeichen, gefüllt ist das gemeinte Geschoss
+- Sonnenregler mit Tageskurve
+- Steckdosen und Sensoren nur nach Tippen auf „Geräte“

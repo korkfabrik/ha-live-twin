@@ -1,0 +1,92 @@
+# Beispiel mit Platzhaltern. Objektnamen stammen aus dem Beispielhaus.
+type: custom:haus-3d-karte
+start: haus
+hoehe: 480                 # Pixel oder CSS-Angabe, z. B. 70vh
+leistung: normal           # niedrig: für alte Tablets, gröberes Bild, ohne Lichtkegel
+etagen:
+  - id: haus
+    name: Haus
+    modell: /local/haus/haus.glb?v=1   # v hochzählen, wenn sich das Modell ändert
+  - id: eg
+    name: Erdgeschoss
+    modell: /local/haus/eg.glb?v=1
+    ansicht:               # optional, sonst wird das Modell eingepasst
+      kamera: [4, 11, 9]
+      ziel: [0, 0, 0]
+schalter:
+  - entity: light.beispiel_kueche
+    objekt: eg_licht_kueche
+  - entity: light.beispiel_wohnen
+    objekt: [eg_licht_wohnen]
+    farbe: "#ffd9a0"       # optional, sonst Farbe aus Home Assistant oder Warmweiß
+    licht: { form: kegel, reichweite: 5, staerke: 0.6, oeffnung: 55 }   # kegel, pendel, rund, linie oder aus
+  - entity: switch.beispiel_steckdose
+    objekt: eg_steckdose_kueche
+    leuchten: false        # Vorgabe: Lampen leuchten, alles andere nicht
+  - entity: cover.beispiel_garage
+    objekt: garage_tor
+    tippen: info           # schalten, info oder nichts
+    halten: nichts
+  - entity: binary_sensor.beispiel_fenster
+    objekt: eg_fenster_wohnen_rahmen
+    farben:                # Farbe je Zustand
+      "on": "#e53935"
+
+licht:                     # alles freiwillig
+  kegel: true              # false spart Rechenzeit auf alten Tablets
+  schatten: true           # Möbel und Wände werfen Schatten
+  tag: 1                   # Umgebungshelligkeit am Tag und in der Nacht
+  nacht: 0.25
+  raeume: [og_boden_schlafen]        # Böden, die nicht schon unter waerme stehen
+
+sonne:                     # false schaltet sie ab
+  nord: 0                  # Himmelsrichtung, in die im Modell hinten (-z) zeigt
+  regler: true             # Knopf mit Uhrzeit, Handbetrieb, Norden und Zeitraffer
+
+bewegung: true             # Boden leuchtet, wo ein Bewegungsmelder anschlägt
+
+symbole:                   # Symbol oder Messwert an einer Stelle im Modell. zeigen: immer oder geraete übersteuert, wann es zu sehen ist
+  - etage: eg
+    entity: light.beispiel_kueche
+    objekt: eg_licht_kueche          # Stelle über den Objektnamen
+  - etage: eg
+    entity: sensor.beispiel_temperatur
+    x: 2.6                           # oder über Koordinaten
+    "y": 1.4
+    z: 1.6
+
+waerme:
+  min: 17
+  max: 23
+  etagen:
+    eg:
+      - name: Küche
+        boden: eg_boden_kueche
+        punkte:
+          - { entity: sensor.beispiel_temperatur, x: 2.2, z: 1 }
+
+rolllaeden:
+  - { objekt: eg_rollladen_wohnen, entity: cover.beispiel_rollladen }
+tore:
+  - { objekt: garage_tor, entity: binary_sensor.beispiel_tor, winkel: 84, einschub: 1.5 }
+
+uebersicht: haus           # hier erscheinen Störungen aller Etagen
+zwilling:
+  batterie_min: 15
+  offline_minuten: 10
+  hoehen: { eg: 0, og: 2.5 }         # Geschosshöhen in der Übersicht
+  ignorieren: []
+  geraete:
+    - id: pumpe
+      name: Pumpe
+      etage: eg
+      entity: switch.beispiel_pumpe
+      x: 3.5
+      "y": 1
+      z: 0.5
+      info: { Hersteller: Beispiel, Typ: P1 }
+      anleitungen:
+        - { name: Handbuch, url: /local/anleitungen/pumpe.pdf }
+      wartung: { text: Filter, letzte: "2026-01-01", tage: 180 }
+      stoerung:
+        - { entity: sensor.beispiel_leistung, ueber: 90, text: Leistung zu hoch, stufe: warnung }
