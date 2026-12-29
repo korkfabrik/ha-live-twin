@@ -70,6 +70,9 @@ rolllaeden:
 tore:
   - { objekt: garage_tor, entity: binary_sensor.beispiel_tor, winkel: 84, einschub: 1.5 }
 
+leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Modell
+  - { etage: eg, entity: binary_sensor.beispiel_leck, name: Spüle, x: 2.6, "y": 0.1, z: 1.4 }
+
 uebersicht: haus           # hier erscheinen Störungen aller Etagen
 zwilling:
   batterie_min: 15
