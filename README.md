@@ -13,7 +13,7 @@ Hast du die Karte vorher von Hand eingespielt, lösche unter Einstellungen, Dash
 
 ## Gut zu wissen
 
-Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Wer deine Adresse und den Dateinamen kennt, kann ein Modell dort herunterladen.
+Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Wer deine Adresse und den Dateinamen kennt, kann ein Modell dort herunterladen. Mit der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen es nur angemeldete Nutzer.
 
 ## Update
 

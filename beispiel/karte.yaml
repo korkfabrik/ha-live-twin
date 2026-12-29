@@ -72,6 +72,8 @@ tore:
 
 leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Modell
   - { etage: eg, entity: binary_sensor.beispiel_leck, name: Spüle, x: 2.6, "y": 0.1, z: 1.4 }
+rauchmelder:               # art: rauch (Vorgabe), kohlenmonoxid, gas, hitze
+  - { etage: eg, entity: binary_sensor.beispiel_rauch, name: Wohnen, x: -1.8, "y": 2.3, z: 1 }
 
 uebersicht: haus           # hier erscheinen Störungen aller Etagen
 zwilling:

@@ -1,3 +1,4 @@
-- Leckagesensoren: neuer Block `leckagen` in der YAML, siehe `beispiel/karte.yaml`
-- Bei Wasser: rote Nadel, Lache am Boden, Meldung vor allen anderen Störungen
-- Ausgefallene, leere oder fehlende Leckagesensoren melden sich ebenfalls
+- Rauch- und CO-Melder: neuer Block `rauchmelder`, bei Alarm wird der Raum rot, die Meldung steht vor allen anderen. Siehe `beispiel/karte.yaml`. Die Karte zeigt nur an und ersetzt keinen Rauchmelder
+- Modelle nur mit Anmeldung: Die Karte lädt jetzt auch aus der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core), in der YAML `modell: /api/live_twin/eg.glb.gz`
+- Neue Modelle erscheinen dabei ohne Versionsnummer
+- Ohne die Integration bleibt alles wie bisher
