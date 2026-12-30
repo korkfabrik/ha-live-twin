@@ -1,3 +1,5 @@
+<img src="bilder/symbol.png" width="96" height="96" alt="">
+
 # HA Live Twin
 
 **Dein Haus in 3D als Karte für Home Assistant.** Du bringst dein eigenes Modell mit (GLB, etwa aus Blender). Die Karte verbindet es mit deinen Geräten.
