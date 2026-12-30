@@ -1,3 +1,4 @@
-- Neu: Beim Antippen eines Raums siehst du Temperatur, Luftfeuchte und CO₂ der letzten 24 Stunden als Kurven. Einzutragen ist dafür nichts, es gelten die Sensoren des Raums aus `waerme`
-- Antippen einer Kurve öffnet den ausführlichen Verlauf von Home Assistant
-- Neuer Knopf „2D“ zeigt dein Haus senkrecht von oben, wie einen Grundriss. Mit `draufsicht: start` beginnt die Karte so, mit `draufsicht: false` verschwindet der Knopf
+- Neu: Räume ohne Tipparbeit. Mit `bereiche: true` ordnet die Karte Etagen und Räume deines Modells den Stockwerken und Bereichen von Home Assistant zu und holt Temperatur, Luftfeuchte, CO₂, Lichter, Rollläden und Geräte von dort
+- Läuft in einem Raum Musik oder der Fernseher, steht dort ein Schild mit dem Titel. Antippen zeigt Interpret, Pause und Weiter. Abschalten mit `musik: false`
+- Wer ist zu Hause? `personen: true` zeigt es oben rechts
+- Was du selbst eingetragen hast, geht vor. Die Diagnose zeigt, welche Räume noch keinen Bereich haben

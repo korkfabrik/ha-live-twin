@@ -177,7 +177,46 @@ Bewegungsmelder (Geräteklasse `motion`, `occupancy` oder `presence`) lassen zus
 
 ![Wärmekarte im Erdgeschoss](bilder/waerme.png)
 
-Die Karte erkennt Räume an ihren Bodenflächen. Jeder Raum braucht dafür im Modell ein eigenes Bodenteil. Trägst du sie ein, kannst du Räume antippen, Licht bleibt hinter Wänden, und die Wärmekarte funktioniert.
+Die Karte erkennt Räume an ihren Bodenflächen. Jeder Raum braucht dafür im Modell ein eigenes Bodenteil.
+
+### Räume automatisch aus Home Assistant
+
+```yaml
+bereiche: true
+```
+
+Die Karte ordnet die Böden dann den **Bereichen** von Home Assistant zu. Heißt das Bodenteil `eg_boden_bad`, gehört es zum Bereich „Bad“ oder „Bad EG“. Der Name muss `boden_` oder `floor_` enthalten.
+
+- **Temperatur und Luftfeuchte:** Es gilt der Sensor, der im Bereich unter **Einstellungen, Bereiche, Bearbeiten** eingetragen ist. Fehlt er, nimmt die Karte den einzigen passenden Sensor des Bereichs. Bei mehreren wählt sie keinen.
+- **CO₂:** alle CO₂-Sensoren des Bereichs.
+- **Raum antippen:** Lichter, Rollläden und Geräte des Bereichs stehen im Blatt. Schalter (`switch`) zeigen nur ihren Stand, damit keine Kühltruhe aus Versehen ausgeht. Schaltbar werden sie mit `raeume` oder als Symbol.
+- **Die YAML geht vor:** Ein Raum mit eigenen `punkte`, `feuchte` oder `co2` behält sie.
+- **Ort:** Werte stehen in der Raummitte oder dort, wo der Sensor ein Symbol hat. Genauer geht es nur mit eigenen Koordinaten.
+- **Gute Nacht** und die Statuszeile kennen weiterhin nur, was in der YAML steht.
+
+**Stockwerke:** Die Karte ordnet ihre Etagen den Stockwerken von Home Assistant zu, über den Namen oder die Ebene (0 ist das Erdgeschoss). Gibt es „Bad“ auf zwei Etagen, entscheidet dann das Stockwerk des Bereichs. Etagen ohne `name` heißen wie das Stockwerk. Klappt es nicht von selbst, trägst du es bei der Etage ein: `stockwerk: Erdgeschoss`.
+
+Passt der Name eines Bereichs nicht, trägst du ihn ein:
+
+```yaml
+raeume:
+  - { boden: eg_boden_hwr, bereich: Technik }
+  - { boden: eg_boden_flur, bereich: false }     # diesen Raum nicht zuordnen
+```
+
+Was nicht zugeordnet ist, nennt die Diagnose: „Geräte“ antippen, dann unten rechts die Versionsnummer.
+
+### Musik im Raum
+
+Läuft in einem Raum etwas, steht dort ein Schild mit dem Titel. Antippen öffnet den Raum, dort stehen Titel, Interpret und die Tasten Zurück, Pause und Weiter, soweit der Player sie kennt. Fernseher zählen mit.
+
+- Mit `bereiche: true` geht das von selbst. Ohne trägst du den Player unter `raeume` bei `geraete` ein.
+- Hat der Player schon ein eigenes Symbol, erscheint kein zweites Schild.
+- `musik: false` schaltet die Schilder ab.
+
+### Räume selbst eintragen
+
+Trägst du die Böden ein, kannst du Räume antippen, Licht bleibt hinter Wänden, und die Wärmekarte funktioniert.
 
 ```yaml
 waerme:
@@ -447,6 +486,14 @@ etagen:
 
 **Von oben („2D“):** Du siehst dein Modell wie einen Grundriss, Lampen, Räume, Schilder und Wärmekarte funktionieren wie sonst. Ein Finger verschiebt, zwei Finger zoomen, gedreht wird hier nicht. Nochmal auf die Etage tippen holt das Haus zurück in die Mitte. Jedes Gerät merkt sich, welche Ansicht zuletzt an war. Ein altes Tablet entlastet das nicht, dafür gibt es `leistung: niedrig`.
 
+### Wer zu Hause ist
+
+```yaml
+personen: true             # oder eine Auswahl: [person.beispiel_a, person.beispiel_b]
+```
+
+Oben rechts stehen dann Bild oder Anfangsbuchstaben von allen, die zu Hause sind. Antippen zeigt alle Personen und wo sie sind. In der Ruheansicht bleibt das verborgen. Bedenke, dass es am Wandtablet jeder sieht.
+
 ## 14. Wenn etwas nicht klappt
 
 **Zuerst die Diagnose:** „Geräte“ antippen, dann unten rechts die Versionsnummer. Dort steht, welche Entitäten es in Home Assistant nicht gibt und welche Objektnamen im Modell fehlen. Öffne vorher jede Etage einmal, erst dann kennt die Karte alle Modelle.
@@ -461,7 +508,7 @@ etagen:
 | Noch das alte Modell | Seite neu laden. Bei `/local/…` zusätzlich `?v=` hochzählen |
 | Symbol sitzt falsch | Y und Z vertauscht oder das Minus vergessen, siehe [Abschnitt 2](#2-objektnamen-und-koordinaten-finden) |
 | Lampe leuchtet nicht | Objektname prüfen. Bei `switch` fehlt `leuchten: true` |
-| Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume` |
+| Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume`. Mit `bereiche: true` fehlt der passende Bereich |
 | Es regnet draußen, aber nicht in der Karte | Regen fällt nur in der Übersicht. Oder dein Regenmesser meldet 0, er geht vor |
 | Haus „unbekannt“ beim Strom | Ein Sensor antwortet nicht oder ein Vorzeichen ist falsch. Der Grund steht in der Liste |
 | Neue Version, alte Karte | Seite neu laden, am Handy die App ganz schließen |

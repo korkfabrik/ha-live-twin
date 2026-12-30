@@ -55,6 +55,10 @@ symbole:                   # Symbol oder Messwert an einer Stelle im Modell. zei
     "y": 1.4
     z: 1.6
 
+personen: true             # freiwillig: wer zu Hause ist, oben rechts
+
+bereiche: true             # freiwillig: Räume, Fühler und Geräte aus den Bereichen von Home Assistant
+
 waerme:
   min: 17
   max: 23
