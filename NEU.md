@@ -1,4 +1,3 @@
-- Rauch- und CO-Melder: neuer Block `rauchmelder`, bei Alarm wird der Raum rot, die Meldung steht vor allen anderen. Siehe `beispiel/karte.yaml`. Die Karte zeigt nur an und ersetzt keinen Rauchmelder
-- Modelle nur mit Anmeldung: Die Karte lädt jetzt auch aus der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core), in der YAML `modell: /api/live_twin/eg.glb.gz`
-- Neue Modelle erscheinen dabei ohne Versionsnummer
-- Ohne die Integration bleibt alles wie bisher
+- Statuszeile: „Alles gut“ oder was los ist. Antippen zeigt Meldungen, offene Fenster und Lichter im ganzen Haus
+- Raum antippen: Helligkeit, Lichter, Rollläden und Geräte dieses Raums. Fehlendes ergänzt der Block `raeume`, siehe `beispiel/karte.yaml`
+- Rückgängig: Nach jedem Schalten sechs Sekunden lang, auch mit Helligkeit und Farbe

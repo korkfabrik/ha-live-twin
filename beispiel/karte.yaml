@@ -65,6 +65,9 @@ waerme:
         punkte:
           - { entity: sensor.beispiel_temperatur, x: 2.2, z: 1 }
 
+raeume:                    # freiwillig: ergänzt, was beim Antippen eines Raums sonst fehlt
+  - { boden: eg_boden_wohnen, name: Wohnzimmer, geraete: [light.beispiel_stehlampe] }
+
 rolllaeden:
   - { objekt: eg_rollladen_wohnen, entity: cover.beispiel_rollladen }
 tore:
