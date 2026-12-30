@@ -17,13 +17,14 @@
 |---|---|
 | 💡 [Lampen](ANLEITUNG.md#3-lampen-und-schalter) | Im Modell antippen und schalten. Das Licht fällt auf Wände und Böden, mit Schatten |
 | 🏠 [Räume](ANLEITUNG.md#5-räume-und-wärmekarte) | Raum antippen: Lichter, Helligkeit, Rollläden und Geräte. Dazu die Wärmekarte |
-| ☀️ [Sonne](ANLEITUNG.md#12-aussehen-und-alte-tablets) | Echter Sonnenstand mit Schatten, der ganze Tag im Zeitraffer |
+| ☀️ [Sonne](ANLEITUNG.md#13-aussehen-und-alte-tablets) | Echter Sonnenstand mit Schatten, der ganze Tag im Zeitraffer |
 | 🌧️ [Wetter](ANLEITUNG.md#11-wetter) | Regen, Schnee, Nebel und Gewitter am Haus, deine Wetterstation geht vor |
 | ⚡ [Strom](ANLEITUNG.md#9-strom) | Woher er kommt, wohin er geht und was gerade am meisten braucht |
 | 🚨 [Alarm](ANLEITUNG.md#8-rauch-kohlenmonoxid-wasser) | Rauch, Kohlenmonoxid und Wasser direkt am Einbauort |
 | 🔧 [Geräte](ANLEITUNG.md#7-geräte-und-störungen) | Datenblatt, Handbuch, Wartung, leere Batterien und Ausfälle |
 | 🪟 [Rollläden und Tore](ANLEITUNG.md#6-rollläden-und-tore) | Fahren im Modell mit |
-| 🌙 [Ruheansicht](ANLEITUNG.md#10-ruheansicht-fürs-wandtablet) | Große Uhr, bis jemand das Tablet berührt |
+| 🌙 [Gute Nacht](ANLEITUNG.md#12-gute-nacht-und-rückfragen) | Zeigt, was noch offen ist, und schaltet den Rest auf einmal aus |
+| 🕙 [Ruheansicht](ANLEITUNG.md#10-ruheansicht-fürs-wandtablet) | Große Uhr, bis jemand das Tablet berührt |
 
 Läuft am Handy und am Tablet, hell und dunkel. Es wird nichts von fremden Servern geladen.
 

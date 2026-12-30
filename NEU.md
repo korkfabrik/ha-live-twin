@@ -1,5 +1,4 @@
-- Wetter: Regen, Schnee, Nebel und Gewitter sind in der Übersicht am Haus zu sehen, Wolken schwächen Sonne und Schatten ab
-- Knopf mit Temperatur, Antippen zeigt die nächsten Stunden und einen Satz wie „Regen ab etwa 16 Uhr“
-- Messwerte der eigenen Wetterstation gehen vor
-- Einschalten mit `wetter: weather.…`, siehe Abschnitt 11 der Anleitung. Ohne ihn ändert sich nichts
-- Die README zeigt jetzt mit Bildern, was die Karte kann
+- „Gute Nacht“: eine Seite für das ganze Haus. Sie zeigt offene Fenster, Türen und Schlösser und was gleich ausgeht. Geschaltet wird erst nach deiner Bestätigung, „Rückgängig“ geht danach noch
+- Auf Wunsch fahren dabei die Rollläden zu, und ein Skript startet
+- `nachfragen`: Geräte wie Gefriertruhe oder Router gehen in der Karte nur noch nach einer Rückfrage aus, Sammelknöpfe lassen sie an
+- Einschalten mit `gute_nacht: true` und `nachfragen: […]`, siehe Abschnitt 12 der Anleitung. Ohne sie ändert sich nichts

@@ -17,9 +17,10 @@ Fang mit dem kleinsten Stück an und häng Block für Block an. Jeder Block ist 
 9. [Strom](#9-strom)
 10. [Ruheansicht fürs Wandtablet](#10-ruheansicht-fürs-wandtablet)
 11. [Wetter](#11-wetter)
-12. [Aussehen und alte Tablets](#12-aussehen-und-alte-tablets)
-13. [Wenn etwas nicht klappt](#13-wenn-etwas-nicht-klappt)
-14. [Deine YAML hat noch den Block `karte`](#14-deine-yaml-hat-noch-den-block-karte)
+12. [Gute Nacht und Rückfragen](#12-gute-nacht-und-rückfragen)
+13. [Aussehen und alte Tablets](#13-aussehen-und-alte-tablets)
+14. [Wenn etwas nicht klappt](#14-wenn-etwas-nicht-klappt)
+15. [Deine YAML hat noch den Block `karte`](#15-deine-yaml-hat-noch-den-block-karte)
 
 Ein vollständiges Beispiel am Stück liegt in [`beispiel/karte.yaml`](beispiel/karte.yaml). Alle Namen mit `beispiel` ersetzt du durch deine eigenen.
 
@@ -294,7 +295,31 @@ wetter:
 - Bei `leistung: niedrig` fällt nichts, und Schnee bleibt nicht liegen. Fallenden Regen und Schnee schaltet `bewegung: true` wieder ein.
 - Bei „Bewegung reduzieren“ am Gerät fällt ebenfalls nichts.
 
-## 12. Aussehen und alte Tablets
+## 12. Gute Nacht und Rückfragen
+
+![Seite „Gute Nacht“ mit offenem Fenster und einer Liste, was ausgeht](bilder/nacht.png)
+
+`gute_nacht: true` genügt. Der Knopf „Nacht“ öffnet eine Seite für das ganze Haus: was noch offen ist, welche Lichter ausgehen und was anbleibt. Geschaltet wird erst mit dem Knopf unten. Vorher kannst du einzelne Zeilen abwählen, das gilt nur für dieses Mal.
+
+```yaml
+gute_nacht:
+  aus: [media_player.beispiel_fernseher, switch.beispiel_drucker]   # zusätzlich zu allen Lichtern
+  an_lassen: [light.beispiel_nachtlicht]
+  rolllaeden: true                   # Rollläden zufahren
+  skript: script.beispiel_nachtmodus # zusätzlich starten, auch eine scene geht
+nachfragen: [switch.beispiel_gefriertruhe, switch.beispiel_router]
+```
+
+- `aus` kennt `light`, `switch`, `input_boolean`, `fan` und `media_player`.
+- Lichter, bei denen das Antippen mit `tippen: info` oder `nichts` gesperrt ist, bleiben an, außer sie stehen unter `aus`.
+- Steht ein Fenster oder eine Tür offen, sind die Rollläden abgewählt. So sperrt niemand jemanden auf der Terrasse aus. Du kannst sie trotzdem anhaken.
+- Türen und Tore schließt die Seite nicht ab, sie zeigt sie nur.
+- Reagiert etwas nach zehn Sekunden nicht, nennt die Seite es beim Namen.
+- „Rückgängig“ holt Lichter, Schalter und Rollläden mit Positionsangabe zurück, nicht aber Fernseher, Lautsprecher und das Skript.
+
+**`nachfragen`** gilt in der ganzen Karte, auch ohne `gute_nacht`: Diese Geräte gehen erst nach einer Rückfrage aus. „Alle Lichter aus“ und „Gute Nacht“ lassen sie an. Außerhalb der Karte, etwa im Info-Fenster oder in Automationen, wirkt das nicht.
+
+## 13. Aussehen und alte Tablets
 
 ```yaml
 hoehe: 70vh                # oder eine Zahl in Pixeln
@@ -321,7 +346,7 @@ etagen:
     ansicht: { kamera: [4, 11, 9], ziel: [0, 0, 0] }   # x, y, z wie oben
 ```
 
-## 13. Wenn etwas nicht klappt
+## 14. Wenn etwas nicht klappt
 
 **Zuerst die Diagnose:** „Geräte“ antippen, dann unten rechts die Versionsnummer. Dort steht, welche Entitäten es in Home Assistant nicht gibt und welche Objektnamen im Modell fehlen. Öffne vorher jede Etage einmal, erst dann kennt die Karte alle Modelle.
 
@@ -338,7 +363,7 @@ etagen:
 | Haus „unbekannt“ beim Strom | Ein Sensor antwortet nicht oder ein Vorzeichen ist falsch. Der Grund steht in der Liste |
 | Neue Version, alte Karte | Seite neu laden, am Handy die App ganz schließen |
 
-## 14. Deine YAML hat noch den Block `karte`
+## 15. Deine YAML hat noch den Block `karte`
 
 Der frühere Aufbau mit `karte`, `floors`, `markers` und `interactive_objects` läuft weiter, umschreiben musst du nichts. Neue Blöcke kommen auf die oberste Ebene, neben `karte` und nicht hinein:
 

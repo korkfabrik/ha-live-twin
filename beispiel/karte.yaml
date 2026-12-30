@@ -87,6 +87,12 @@ wetter:                    # Knopf mit Temperatur, Regen und Schnee am Haus. Kur
   entity: weather.beispiel_wetter
   regen: sensor.beispiel_regenrate   # freiwillig: eigene Wetterstation geht vor, Rate in mm/h
 
+gute_nacht:                # Knopf „Nacht“: zeigt Offenes und schaltet alle Lichter aus. Kurz: gute_nacht: true
+  aus: [switch.beispiel_fernseher]   # geht zusätzlich aus
+  an_lassen: []
+  rolllaeden: false
+nachfragen: [switch.beispiel_gefriertruhe]   # geht nur nach einer Rückfrage aus
+
 ruhe:                      # Ruheansicht fürs Wandtablet, ohne diesen Block aus
   nach: 5                  # Minuten ohne Berührung
   temperatur: weather.beispiel_wetter
