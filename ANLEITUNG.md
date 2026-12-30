@@ -302,7 +302,7 @@ energie:
 ruhe:
   nach: 5                              # Minuten ohne Berührung
   temperatur: weather.beispiel_wetter  # oder ein sensor. Nicht nötig, wenn es den Block wetter gibt
-  wecken: [binary_sensor.beispiel_klingel]
+  wecken: [event.beispiel_klingel]   # Klingel: event oder binary_sensor
   etage: haus                          # ohne Angabe die Übersicht
   handy: false                         # true: auch auf Karten unter 760 Pixel Breite
 ```
@@ -321,6 +321,7 @@ wetter:
   temperatur: sensor.beispiel_aussen
   gefuehlt: sensor.beispiel_gefuehlt
   feuchte: sensor.beispiel_aussenfeuchte
+  uv: sensor.beispiel_uv                    # UV-Index, keine W/m²
   regen: sensor.beispiel_regenrate          # mm/h, oder ein binary_sensor
   wind: sensor.beispiel_wind
   windrichtung: sensor.beispiel_windrichtung   # Grad, neigt den Regen
@@ -330,6 +331,7 @@ wetter:
   bewegung: true           # false: kein fallender Regen oder Schnee, für alte Tablets
 ```
 
+- Den UV-Index zeigt das Blatt mit Stufe von niedrig bis extrem. Liefert deine Wetter-Entität ihn mit (`uv_index` in ihren Attributen), brauchst du die Zeile `uv` nicht.
 - `regen` ist die Regenrate, nicht die Menge des Tages. Ein Sensor in `mm` wird abgelehnt, der Grund steht im Blatt hinter dem Knopf.
 - Misst dein Regenmesser 0, regnet es in der Karte nicht, auch wenn der Wetterdienst Regen meldet. Schnee übernimmt sie weiter vom Wetterdienst, weil Regenmesser bei Frost nichts messen.
 - Ohne `schneehoehe` liegt Schnee nur, solange es schneit.
