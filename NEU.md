@@ -1,3 +1,4 @@
-- Ruheansicht fürs Wandtablet: nach einigen Minuten große Uhr, Datum, Außentemperatur und das ganze Haus. Einschalten mit `ruhe: true`, Einstellungen in `beispiel/karte.yaml`
-- Die erste Berührung weckt nur. Rauch, Kohlenmonoxid, Gas, Hitze, Wasser und eine eingetragene Klingel wecken ebenfalls
-- Ohne den Block `ruhe` ändert sich nichts
+- Strom: Leitungen zwischen Solar, Netz, Akku und Haus zeigen, woher der Strom kommt und wohin er geht. Der Hausverbrauch steht im Knopf
+- Liste „Was braucht gerade Strom?“ mit Balken, größte Verbraucher zuerst. Antippen führt zum Gerät
+- Einschalten mit dem Block `energie`, siehe `beispiel/karte.yaml`. Ohne ihn ändert sich nichts
+- Neu dabei: `ANLEITUNG.md` erklärt die YAML Schritt für Schritt

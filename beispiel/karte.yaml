@@ -78,6 +78,11 @@ leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Model
 rauchmelder:               # art: rauch (Vorgabe), kohlenmonoxid, gas, hitze
   - { etage: eg, entity: binary_sensor.beispiel_rauch, name: Wohnen, x: -1.8, "y": 2.3, z: 1 }
 
+energie:                   # Knopf „Strom“, ohne diesen Block aus. Sensoren in W oder kW
+  pv: [sensor.beispiel_pv]
+  netz: sensor.beispiel_netz            # + Bezug, - Einspeisung. Andersherum: { entity: …, umgekehrt: true }
+  akku: { entity: sensor.beispiel_akku, stand: sensor.beispiel_ladestand }
+
 ruhe:                      # Ruheansicht fürs Wandtablet, ohne diesen Block aus
   nach: 5                  # Minuten ohne Berührung
   temperatur: weather.beispiel_wetter

@@ -1,0 +1,301 @@
+# Die YAML schreiben
+
+Fang mit dem kleinsten Stück an und häng Block für Block an. Jeder Block ist freiwillig, nur `etagen` muss sein. Nach jedem Schritt speichern und ansehen, dann weißt du bei einem Fehler, woher er kommt.
+
+1. [Das Kleinste, was läuft](#1-das-kleinste-was-läuft)
+2. [Objektnamen und Koordinaten finden](#2-objektnamen-und-koordinaten-finden)
+3. [Lampen und Schalter](#3-lampen-und-schalter)
+4. [Symbole und Messwerte](#4-symbole-und-messwerte)
+5. [Räume und Wärmekarte](#5-räume-und-wärmekarte)
+6. [Rollläden und Tore](#6-rollläden-und-tore)
+7. [Geräte und Störungen](#7-geräte-und-störungen)
+8. [Rauch, Kohlenmonoxid, Wasser](#8-rauch-kohlenmonoxid-wasser)
+9. [Strom](#9-strom)
+10. [Ruheansicht fürs Wandtablet](#10-ruheansicht-fürs-wandtablet)
+11. [Aussehen und alte Tablets](#11-aussehen-und-alte-tablets)
+12. [Wenn etwas nicht klappt](#12-wenn-etwas-nicht-klappt)
+13. [Deine YAML hat noch den Block `karte`](#13-deine-yaml-hat-noch-den-block-karte)
+
+Ein vollständiges Beispiel am Stück liegt in [`beispiel/karte.yaml`](beispiel/karte.yaml). Alle Namen mit `beispiel` ersetzt du durch deine eigenen.
+
+## 1. Das Kleinste, was läuft
+
+Dashboard bearbeiten, Karte hinzufügen, „Manuell“ wählen und das hier einfügen:
+
+```yaml
+type: custom:haus-3d-karte
+etagen:
+  - id: eg
+    name: Erdgeschoss
+    modell: /local/haus/eg.glb?v=1
+```
+
+`/local/haus/eg.glb` ist die Datei `/config/www/haus/eg.glb`. Änderst du das Modell, zähl `v` hoch, sonst zeigt der Browser das alte. Mit der Integration HA Live Twin Core heißt der Pfad `/api/live_twin/eg.glb`, dort entfällt `?v=`.
+
+Mehrere Etagen und eine Ansicht vom ganzen Haus:
+
+```yaml
+start: eg                  # welche Etage zuerst zu sehen ist
+uebersicht: haus           # hier erscheinen Störungen aller Etagen und die Stromleitungen
+etagen:
+  - { id: haus, name: Haus, modell: "/local/haus/haus.glb?v=1" }
+  - { id: eg, name: EG, titel: Erdgeschoss, modell: "/local/haus/eg.glb?v=1" }
+  - { id: og, name: OG, titel: Obergeschoss, modell: "/local/haus/og.glb?v=1" }
+```
+
+`id` denkst du dir aus. Überall, wo später `etage:` steht, ist genau diese `id` gemeint. `name` steht auf dem Knopf, `titel` als Überschrift. In geschweiften Klammern braucht ein Pfad mit `?` Anführungszeichen.
+
+## 2. Objektnamen und Koordinaten finden
+
+Die Karte muss wissen, wo im Modell etwas sitzt. Dafür gibt es zwei Wege:
+
+- **`objekt`**: Name eines Teils im Modell. In Blender steht er rechts oben in der Liste (Outliner). Groß- und Kleinschreibung zählt. Gemeint ist der Name des Objekts, nicht der des Netzes darunter.
+- **`x`, `y`, `z`**: eine Stelle in Metern. `x` ist rechts, `y` ist oben, `z` ist nach vorn.
+
+**Achtung bei Blender:** Dort ist Z oben, in der GLB ist es Y. Mit der üblichen Einstellung „+Y Up“ beim Export rechnest du so um:
+
+| In der YAML | In Blender |
+|---|---|
+| `x` | X |
+| `y` | Z |
+| `z` | minus Y |
+
+Eine Lampe bei X 2, Y 3, Z 2.4 in Blender steht in der YAML also als `x: 2, "y": 2.4, z: -3`.
+
+Setz `y` in Anführungszeichen. Home Assistant liest ein nacktes `y` als „ja“. Die Karte fängt das ab, aber dann steht im Editor plötzlich `true` da.
+
+**Entitäten** findest du in Home Assistant unter Entwicklerwerkzeuge, Zustände.
+
+## 3. Lampen und Schalter
+
+`schalter` verbindet ein Teil des Modells mit einer Entität. Antippen schaltet, Gedrückthalten öffnet das Info-Fenster.
+
+```yaml
+schalter:
+  - entity: light.beispiel_kueche
+    objekt: eg_licht_kueche
+  - entity: light.beispiel_wohnen
+    objekt: [eg_spot_1, eg_spot_2]     # mehrere Teile, eine Entität
+    licht: { form: kegel, reichweite: 5, staerke: 0.6, oeffnung: 55 }
+  - entity: switch.beispiel_stehlampe  # ein Schalter, an dem eine Lampe hängt
+    objekt: eg_stehlampe
+    leuchten: true
+  - entity: binary_sensor.beispiel_fenster
+    objekt: eg_fenster_rahmen
+    farben: { "on": "#e53935" }        # rot, wenn offen
+```
+
+| Feld | Bedeutung | Ohne Angabe |
+|---|---|---|
+| `objekt` | Name im Modell oder Liste. Jedes Teil nur einmal vergeben | Pflicht |
+| `name` | eigener Name | Name aus Home Assistant |
+| `tippen`, `halten` | `schalten`, `info` oder `nichts` | Lampen, Schalter und Ventilatoren schalten, der Rest zeigt Info |
+| `leuchten` | Teil leuchtet, wenn an | nur bei `light` |
+| `licht.form` | `rund` nach allen Seiten, `kegel` nach unten, `pendel` nach unten und oben, `linie` für LED-Bänder, `aus` | `rund` |
+| `licht.reichweite` | Meter | 3, bei `kegel` und `pendel` 5 |
+| `licht.staerke`, `licht.oeffnung` | Helligkeit und Winkel in Grad | 0.6 (`linie` 0.5) und 55 |
+| `farbe` | feste Lichtfarbe, z. B. `"#ffd9a0"` | Farbe aus Home Assistant, sonst Warmweiß |
+| `farben` | Farbe je Zustand. Geht nicht zusammen mit `leuchten` | keine |
+
+`schalten` geht nur bei `light`, `switch`, `input_boolean` und `fan`. Schlösser und Tore öffnen aus Vorsicht immer nur das Info-Fenster.
+
+## 4. Symbole und Messwerte
+
+Ein kleines Schild an einer Stelle. Für alles, was im Modell kein eigenes Teil hat oder eine Zahl zeigen soll.
+
+```yaml
+symbole:
+  - { etage: eg, entity: sensor.beispiel_temperatur, x: 2.6, "y": 1.4, z: 1.6 }
+  - { etage: eg, entity: lock.beispiel_haustuer, objekt: eg_haustuer, icon: "mdi:lock" }
+  - { etage: eg, entity: switch.beispiel_steckdose, objekt: eg_steckdose, zeigen: immer }
+```
+
+Pflicht sind `etage`, `entity` und ein Ort. Steckdosen, Schalter ohne Lampe und übrige Sensoren siehst du erst mit dem Knopf „Geräte“. `zeigen: immer` oder `zeigen: geraete` ändert das. `art: wert` zeigt den Zustand als Text, `art: symbol` nur das Zeichen.
+
+Bewegungsmelder (Geräteklasse `motion`, `occupancy` oder `presence`) lassen zusätzlich den Boden ihres Raums leuchten.
+
+## 5. Räume und Wärmekarte
+
+Die Karte erkennt Räume an ihren Bodenflächen. Jeder Raum braucht dafür im Modell ein eigenes Bodenteil. Trägst du sie ein, kannst du Räume antippen, Licht bleibt hinter Wänden, und die Wärmekarte funktioniert.
+
+```yaml
+waerme:
+  min: 16                  # blau
+  max: 24                  # rot
+  etagen:
+    eg:
+      - name: Küche
+        boden: eg_boden_kueche
+        punkte:
+          - { entity: sensor.beispiel_temperatur, x: 2.2, z: 1 }
+      - name: Flur
+        boden: eg_boden_flur           # ohne Fühler, übernimmt offene Nachbarräume
+licht:
+  raeume: [og_boden_schlafen]          # Böden, die nicht schon unter waerme stehen
+```
+
+Sitzt der Wert in einem Attribut, etwa bei einem Thermostat, geht `{ entity: climate.beispiel_heizung, attribute: current_temperature, x: 1, z: 2 }`.
+
+Was beim Antippen eines Raums fehlt, weil es im Modell keinen Platz hat, ergänzt du so:
+
+```yaml
+raeume:
+  - { boden: eg_boden_kueche, geraete: [light.beispiel_stehlampe, media_player.beispiel_radio] }
+```
+
+## 6. Rollläden und Tore
+
+```yaml
+rolllaeden:
+  - { objekt: eg_rollladen_kueche, entity: cover.beispiel_rollladen }
+tore:
+  - { objekt: garage_tor, entity: cover.beispiel_garage, winkel: 84, einschub: 1.5 }
+```
+
+Beide müssen im Modell eigene Teile sein. Ein Rollladen wird zu seinem Ursprung hin zusammengeschoben, der Ursprung gehört also an die Oberkante. Beim Tor liegt er ebenfalls oben. Ein Tor geht auch mit einem `binary_sensor`.
+
+## 7. Geräte und Störungen
+
+`zwilling` bringt den Störungsknopf, Datenblätter und „Alles gut“. `zwilling: {}` genügt schon: Dann meldet die Karte leere Batterien und Ausfälle für alles, was unter `symbole` steht.
+
+```yaml
+zwilling:
+  batterie_min: 15                     # Prozent, darunter gibt es eine Warnung
+  offline_minuten: 10                  # so lange darf etwas schweigen
+  hoehen: { ug: -2.6, eg: 0, og: 2.7 } # Höhe der Etagen in der Übersicht, Meter
+  ignorieren: [sensor.beispiel_egal]   # dafür nie melden
+  geraete:
+    - id: waschmaschine
+      name: Waschmaschine
+      etage: ug
+      x: 1.3
+      "y": 0.9
+      z: -5.4
+      entity: switch.beispiel_waschmaschine
+      werte: [sensor.beispiel_waschmaschine_leistung]
+      info: { Hersteller: Beispiel, Typ: W1 }
+      anleitungen:
+        - { name: Handbuch, url: /local/anleitungen/waschmaschine.pdf }
+      wartung: { text: Flusensieb, letzte: "2026-01-15", tage: 90 }
+      stoerung:
+        - { entity: sensor.beispiel_waschmaschine_leistung, ueber: 2500, text: Leistung zu hoch, stufe: warnung }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | eigener Name, nur einmal vergeben. Als einziges Pflicht |
+| `entity` | Hauptentität. Batterie und Problem-Sensoren desselben Geräts findet die Karte dazu |
+| `werte` | was im Datenblatt steht |
+| `stoerung` | eigene Regeln mit `ueber`, `unter` oder `zustand`. `stufe: warnung` ist gelb, sonst rot |
+| `wartung` | `letzte` als Datum oder `entity` mit einem Datum, dazu `tage` |
+| `messung: true` | die Entität ist nur ein Messstecker, nicht das Gerät selbst |
+| `nachts_offline: true` | keine Störung bei Dunkelheit, für Wechselrichter |
+| `notiz` | freier Text |
+
+## 8. Rauch, Kohlenmonoxid, Wasser
+
+```yaml
+rauchmelder:
+  - { etage: eg, entity: binary_sensor.beispiel_rauch, name: Flur, x: -1.8, "y": 2.3, z: 1 }
+  - { etage: ug, entity: binary_sensor.beispiel_co, name: Heizung, objekt: ug_co_melder, art: kohlenmonoxid }
+leckagen:
+  - { etage: eg, entity: binary_sensor.beispiel_leck, name: Spüle, x: 2.6, "y": 0.1, z: 1.4 }
+```
+
+`art` kennt `rauch` (ohne Angabe), `kohlenmonoxid`, `gas` und `hitze`. Ein `sensor` statt `binary_sensor` braucht dazu den Zustand, der Alarm bedeutet, z. B. `zustand: wet`.
+
+**Die Karte zeigt nur an und ersetzt keinen Rauchmelder.** Eine Nachricht aufs Handy braucht eine Automation.
+
+## 9. Strom
+
+```yaml
+energie:
+  pv: [sensor.beispiel_dach, sensor.beispiel_balkon]
+  netz: sensor.beispiel_zaehler        # + Bezug, - Einspeisung
+  akku: { entity: sensor.beispiel_akku, stand: sensor.beispiel_ladestand }   # + gibt ab, - lädt
+```
+
+- Gebraucht wird Leistung in W oder kW, nicht der Zählerstand in kWh.
+- Vorzeichen andersherum: `netz: { entity: sensor.beispiel_zaehler, umgekehrt: true }`, genauso beim Akku.
+- Zwei Sensoren statt einem: `netz: { bezug: sensor.beispiel_a, einspeisung: sensor.beispiel_b }`, beim Akku `entladen` und `laden`.
+- Den Hausverbrauch rechnet die Karte. Eigener Sensor: `haus: sensor.beispiel_verbrauch`.
+- Verbraucher findet sie selbst, wenn ein Gerät oder Symbol genau einen Leistungssensor hat. Eine eigene Liste ersetzt das:
+
+```yaml
+energie:
+  verbraucher:
+    - { entity: sensor.beispiel_herd_leistung, name: Herd, etage: eg, x: 3.5, "y": 1, z: 0.5 }
+```
+
+- Steht ein Wechselrichter unter `zwilling.geraete`, gilt dessen Name und Platz. Sonst schätzt die Karte die Orte. Genau geht es mit `objekt` oder `x`, `y`, `z`: `netz: { entity: sensor.beispiel_zaehler, x: -4, "y": 0.5, z: 6 }`.
+
+## 10. Ruheansicht fürs Wandtablet
+
+`ruhe: true` genügt. Mit allen Angaben:
+
+```yaml
+ruhe:
+  nach: 5                              # Minuten ohne Berührung
+  temperatur: weather.beispiel_wetter  # oder ein sensor
+  wecken: [binary_sensor.beispiel_klingel]
+  etage: haus                          # ohne Angabe die Übersicht
+  handy: false                         # true: auch auf Karten unter 760 Pixel Breite
+```
+
+## 11. Aussehen und alte Tablets
+
+```yaml
+hoehe: 70vh                # oder eine Zahl in Pixeln
+hintergrund: "#dfe4e6"     # ohne Angabe hell oder dunkel wie Home Assistant
+leistung: niedrig          # für alte Tablets: gröberes Bild, ohne Lichtkegel, Sonne und laufende Leitungen
+sonne: { nord: 20 }        # Himmelsrichtung, in die im Modell hinten zeigt. 0 Norden, 90 Osten. false schaltet die Sonne ab
+licht:
+  kegel: true              # false spart viel Rechenzeit
+  schatten: true
+  tag: 1                   # Helligkeit bei Tag und Nacht
+  nacht: 0.25
+bewegung: true             # false: Boden leuchtet nicht bei Bewegung
+raumblatt: true            # false: Räume lassen sich nicht antippen
+```
+
+Den Wert für `nord` musst du nicht ausrechnen: Knopf „Sonne“, dann „Norden“, und schieben, bis die Schatten zu draußen passen. Die Karte zeigt dir die fertige Zeile.
+
+Eine feste Startansicht je Etage gibst du mit `ansicht` an, sonst passt die Karte das Modell ein:
+
+```yaml
+etagen:
+  - id: eg
+    modell: /local/haus/eg.glb?v=1
+    ansicht: { kamera: [4, 11, 9], ziel: [0, 0, 0] }   # x, y, z wie oben
+```
+
+## 12. Wenn etwas nicht klappt
+
+**Zuerst die Diagnose:** „Geräte“ antippen, dann unten rechts die Versionsnummer. Dort steht, welche Entitäten es in Home Assistant nicht gibt und welche Objektnamen im Modell fehlen. Öffne vorher jede Etage einmal, erst dann kennt die Karte alle Modelle.
+
+| Was du siehst | Woran es meist liegt |
+|---|---|
+| Kasten mit „haus-3d-karte: …“ | Die Meldung nennt Block und Feld, die nicht passen |
+| Ein Block tut gar nichts | Schreibfehler im Feldnamen oder falsch eingerückt. Unbekannte Felder übergeht die Karte ohne Meldung |
+| „Modell nicht geladen (HTTP 404)“ | Pfad oder Dateiname falsch. `/local/` heißt `/config/www/` |
+| Noch das alte Modell | `?v=` hochzählen |
+| Symbol sitzt falsch | Y und Z vertauscht oder das Minus vergessen, siehe [Abschnitt 2](#2-objektnamen-und-koordinaten-finden) |
+| Lampe leuchtet nicht | Objektname prüfen. Bei `switch` fehlt `leuchten: true` |
+| Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume` |
+| Haus „unbekannt“ beim Strom | Ein Sensor antwortet nicht oder ein Vorzeichen ist falsch. Der Grund steht in der Liste |
+| Neue Version, alte Karte | Seite neu laden, am Handy die App ganz schließen |
+
+## 13. Deine YAML hat noch den Block `karte`
+
+Der frühere Aufbau mit `karte`, `floors`, `markers` und `interactive_objects` läuft weiter, umschreiben musst du nichts. Neue Blöcke kommen auf die oberste Ebene, neben `karte` und nicht hinein:
+
+```yaml
+type: custom:haus-3d-karte
+karte:
+  floors: []               # dein bisheriger Inhalt bleibt, wie er ist
+ruhe: true
+energie:
+  pv: [sensor.beispiel_dach]
+```
+
+Das geht mit allen Blöcken aus dieser Anleitung außer `etagen`, `schalter` und `symbole`. Die baut die Karte in diesem Fall aus `karte` und übergeht, was sonst dort steht. Neue Lampen und Schilder trägst du also weiter unter `interactive_objects` und `markers` ein.
