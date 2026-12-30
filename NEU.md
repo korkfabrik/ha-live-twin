@@ -1,4 +1,4 @@
-- Neu: Räume ohne Tipparbeit. Mit `bereiche: true` ordnet die Karte Etagen und Räume deines Modells den Stockwerken und Bereichen von Home Assistant zu und holt Temperatur, Luftfeuchte, CO₂, Lichter, Rollläden und Geräte von dort
-- Läuft in einem Raum Musik oder der Fernseher, steht dort ein Schild mit dem Titel. Antippen zeigt Interpret, Pause und Weiter. Abschalten mit `musik: false`
-- Wer ist zu Hause? `personen: true` zeigt es oben rechts
-- Was du selbst eingetragen hast, geht vor. Die Diagnose zeigt, welche Räume noch keinen Bereich haben
+- Neu: Die Karte zeigt, was gerade arbeitet. Saug- und Mähroboter bekommen von selbst ein Schild, Antippen zeigt Start, Pause und „Zur Station“
+- 3D-Drucker, Waschmaschine und Spülmaschine trägst du unter `laeuft` ein, mit dem Zustand oder nur mit dem Leistungssensor. Dann stehen Fortschritt oder Endzeit am Gerät und danach „fertig“
+- Der Satz zum Stand listet beim Antippen alles auf, was gerade läuft
+- Hat ein Gerät eine Kamera, zeigt das Blatt auf Wunsch ihr Bild, mit Knopf zum Einschalten

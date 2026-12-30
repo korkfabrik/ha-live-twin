@@ -125,3 +125,12 @@ zwilling:
       wartung: { text: Filter, letzte: "2026-01-01", tage: 180 }
       stoerung:
         - { entity: sensor.beispiel_leistung, ueber: 90, text: Leistung zu hoch, stufe: warnung }
+
+laeuft:                    # freiwillig: Geräte mit Anfang und Ende. Saugroboter erkennt die Karte von selbst
+  - name: 3D-Drucker
+    boden: eg_boden_kueche
+    zustand: sensor.beispiel_drucker_zustand
+    leistung: sensor.beispiel_drucker_watt   # freiwillig. Ohne zustand entscheidet sie, ob das Gerät läuft
+    fortschritt: sensor.beispiel_drucker_prozent
+    ende: sensor.beispiel_drucker_ende
+    kamera: camera.beispiel_drucker          # freiwillig, Bild im Blatt des Geräts

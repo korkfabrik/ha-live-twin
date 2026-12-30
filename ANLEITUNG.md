@@ -336,6 +336,33 @@ zwilling:
 | `nachts_offline: true` | keine Störung bei Dunkelheit, für Wechselrichter |
 | `notiz` | freier Text |
 
+### Was gerade läuft
+
+**Saug- und Mähroboter** erkennt die Karte von selbst, wenn sie ein Symbol haben, unter `raeume` stehen oder mit `bereiche: true` einem Bereich zugeordnet sind. Arbeiten sie, steht dort ein Schild wie „Sauger saugt“. Antippen zeigt Start, Pause und „Zur Station“. Das Schild steht am eingetragenen Platz, es fährt nicht mit.
+
+**3D-Drucker, Waschmaschine, Spülmaschine** haben in Home Assistant keinen einheitlichen Gerätetyp. Du trägst sie einmal ein:
+
+```yaml
+laeuft:
+  - name: 3D-Drucker
+    boden: ug_boden_hobbyraum                    # oder objekt, oder etage mit x, y, z
+    zustand: sensor.beispiel_drucker_zustand
+    leistung: sensor.beispiel_drucker_watt       # freiwillig, W oder kW
+    fortschritt: sensor.beispiel_drucker_prozent # freiwillig, 0 bis 100
+    ende: sensor.beispiel_drucker_ende           # freiwillig, Zeitpunkt oder Restzeit
+    kamera: camera.beispiel_drucker              # freiwillig, siehe unten
+  - name: Waschmaschine
+    boden: ug_boden_waschkueche
+    leistung: sensor.beispiel_waschmaschine_watt
+    ueber: 5                                     # läuft, solange mehr als 5 W fließen. Das ist die Vorgabe
+```
+
+- Am Gerät steht dann „3D-Drucker 63 %“, ohne Fortschritt „bis 18:40“ oder „läuft“. Danach bleibt „fertig“ bis zu drei Stunden stehen, wenn der Sensor das meldet.
+- **Zustand oder Leistung:** Eins von beiden genügt. Mit `zustand` entscheidet der Sensor des Geräts, die Leistung steht nur dabei. Ohne `zustand` läuft das Gerät, solange mehr als `ueber` Watt fließen. „Fertig“ gibt es dann nicht.
+- **Kamera:** Das Bild steht im Blatt des Geräts und erneuert sich alle zwei Sekunden, solange es offen ist. Antippen öffnet die Kamera in Home Assistant. Muss sie erst eingeschaltet werden, gib den Schalter mit an: `kamera: { entity: camera.beispiel_drucker, schalter: switch.beispiel_drucker_kamera }`. Voraussetzung ist eine `camera`- oder `image`-Entität.
+- Übliche Zustände wie `printing`, `run`, `paused`, `finished` und `error` kennt die Karte. Heißen sie bei dir anders, trägst du sie ein: `an: [Druckt, Heizt]` und `fertig: [Abgeschlossen]`.
+- Tippst du oben auf den Satz zum Stand, stehen alle laufenden Geräte unter „Läuft gerade“.
+
 ## 8. Rauch, Kohlenmonoxid, Wasser
 
 ```yaml
