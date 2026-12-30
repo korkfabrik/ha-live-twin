@@ -1,5 +1,5 @@
 # Beispiel mit Platzhaltern. Objektnamen stammen aus dem Beispielhaus.
-type: custom:haus-3d-karte
+type: custom:ha-live-twin
 start: haus
 hoehe: 480                 # Pixel oder CSS-Angabe, z. B. 70vh
 leistung: normal           # niedrig: für alte Tablets, gröberes Bild, ohne Lichtkegel

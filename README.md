@@ -37,7 +37,7 @@ Läuft am Handy und am Tablet, hell und dunkel. Es wird nichts von fremden Serve
 3. Manuelle Karte anlegen:
 
 ```yaml
-type: custom:haus-3d-karte
+type: custom:ha-live-twin
 etagen:
   - id: eg
     name: Erdgeschoss

@@ -50,9 +50,28 @@ Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus: Wer dein
 
 </details>
 
+### YAML von der Netzwerkfreigabe
+
+Erzeugst du Modelle und YAML zusammen, etwa aus Blender, muss die YAML nicht im Dashboard stehen. Leg sie als `karte.yaml` neben die Modelle auf die Netzwerkfreigabe. Die Integration (ab 0.2.0) bietet beides zusammen als Update „Hausmodelle“ an. Im Dashboard bleibt nur:
+
+```yaml
+type: custom:ha-live-twin
+datei: /api/live_twin/karte.yaml
+```
+
+- **Inhalt:** In `karte.yaml` steht dasselbe wie sonst im Dashboard, auch der frühere Aufbau mit `karte` geht. Speichere sie als UTF-8.
+- **Abweichungen:** Was im Dashboard neben `datei` steht, geht vor. So bekommt ein altes Tablet `leistung: niedrig`, ohne dass du eine zweite Datei brauchst. Ersetzt wird immer der ganze Block.
+- **Fehler:** Eine YAML mit Schreibfehlern wird nicht übernommen, die bisherige läuft weiter. Passt nur ein Feld nicht, etwa eine Etage ohne Modell, zeigt die Karte die Meldung an.
+- **Ohne Freigabe:** Du kannst die Datei auch selbst nach `/config/live_twin/karte.yaml` legen.
+- `!secret` und `!include` gehen darin nicht.
+
+Lade nach dem Update das Dashboard neu.
+
 ### Updates und alte Fassungen
 
 **Updates** stehen unter Einstellungen bei den anderen, manchmal erst nach 48 Stunden. Danach die Seite neu laden.
+
+**Name der Karte:** Seit 0.16.0 heißt sie in der YAML `custom:ha-live-twin`. Der frühere Name `custom:haus-3d-karte` gilt nicht mehr: Ändere nach dem Update im Dashboard die Zeile `type:`.
 
 **Früher von Hand eingespielt?** Dann lösche unter Einstellungen, Dashboards, Ressourcen den alten Eintrag mit `/local/`. Sonst kann weiter die alte Version laufen.
 
@@ -61,7 +80,7 @@ Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus: Wer dein
 Dashboard bearbeiten, Karte hinzufügen, „Manuell“ wählen und das hier einfügen:
 
 ```yaml
-type: custom:haus-3d-karte
+type: custom:ha-live-twin
 etagen:
   - id: eg
     name: Erdgeschoss
@@ -143,12 +162,12 @@ Ein kleines Schild an einer Stelle. Für alles, was im Modell kein eigenes Teil 
 
 ```yaml
 symbole:
-  - { etage: eg, entity: sensor.beispiel_temperatur, x: 2.6, "y": 1.4, z: 1.6 }
+  - { etage: eg, entity: sensor.beispiel_temperatur, x: 2.6, "y": 1.4, z: 1.6 }   # nur bei „Wärme“
   - { etage: eg, entity: lock.beispiel_haustuer, objekt: eg_haustuer, icon: "mdi:lock" }
   - { etage: eg, entity: switch.beispiel_steckdose, objekt: eg_steckdose, zeigen: immer }
 ```
 
-Pflicht sind `etage`, `entity` und ein Ort. Steckdosen, Schalter ohne Lampe und übrige Sensoren siehst du erst mit dem Knopf „Geräte“. `zeigen: immer` oder `zeigen: geraete` ändert das. `art: wert` zeigt den Zustand als Text, `art: symbol` nur das Zeichen.
+Pflicht sind `etage`, `entity` und ein Ort. Steckdosen, Schalter ohne Lampe und übrige Sensoren siehst du erst mit dem Knopf „Geräte“. Temperaturen und Thermostate erscheinen nur bei „Wärme“, auf Etagen ohne Wärmekarte bei „Geräte“. Soll etwas davon immer dastehen, schreib `zeigen: immer` dazu, mit `zeigen: geraete` kommt es erst bei „Geräte“. `art: wert` zeigt den Zustand als Text, `art: symbol` nur das Zeichen.
 
 Bewegungsmelder (Geräteklasse `motion`, `occupancy` oder `presence`) lassen zusätzlich den Boden ihres Raums leuchten.
 
@@ -372,7 +391,8 @@ etagen:
 
 | Was du siehst | Woran es meist liegt |
 |---|---|
-| Kasten mit „haus-3d-karte: …“ | Die Meldung nennt Block und Feld, die nicht passen |
+| „Custom element doesn't exist: haus-3d-karte“ | Die Karte heißt seit 0.16.0 `custom:ha-live-twin`, Zeile `type:` ändern |
+| Kasten mit „ha-live-twin: …“ | Die Meldung nennt Block und Feld, die nicht passen |
 | Ein Block tut gar nichts | Schreibfehler im Feldnamen oder falsch eingerückt. Unbekannte Felder übergeht die Karte ohne Meldung |
 | „Datei liegt nicht in /config/live_twin …“ | Die Integration ist nicht eingerichtet, oder das Modell heißt dort anders als in der YAML |
 | „Modell nicht geladen (HTTP 404)“ | Nur bei `/local/…`: Pfad oder Dateiname falsch. `/local/` heißt `/config/www/` |
@@ -389,7 +409,7 @@ etagen:
 Der frühere Aufbau mit `karte`, `floors`, `markers` und `interactive_objects` läuft weiter, umschreiben musst du nichts. Neue Blöcke kommen auf die oberste Ebene, neben `karte` und nicht hinein:
 
 ```yaml
-type: custom:haus-3d-karte
+type: custom:ha-live-twin
 karte:
   floors: []               # dein bisheriger Inhalt bleibt, wie er ist
 ruhe: true
