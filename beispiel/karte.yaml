@@ -58,12 +58,15 @@ symbole:                   # Symbol oder Messwert an einer Stelle im Modell. zei
 waerme:
   min: 17
   max: 23
+  feuchte: { min: 30, max: 70 }      # Prozent, freiwillig
   etagen:
     eg:
       - name: Küche
         boden: eg_boden_kueche
         punkte:
           - { entity: sensor.beispiel_temperatur, x: 2.2, z: 1 }
+        feuchte: sensor.beispiel_luftfeuchte   # freiwillig, Umschalter bei „Wärme“
+        co2: sensor.beispiel_co2               # freiwillig, gelb über 1000 ppm, rot über 2000
 
 raeume:                    # freiwillig: ergänzt, was beim Antippen eines Raums sonst fehlt
   - { boden: eg_boden_wohnen, name: Wohnzimmer, geraete: [light.beispiel_stehlampe] }
@@ -78,7 +81,7 @@ leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Model
 rauchmelder:               # art: rauch (Vorgabe), kohlenmonoxid, gas, hitze
   - { etage: eg, entity: binary_sensor.beispiel_rauch, name: Wohnen, x: -1.8, "y": 2.3, z: 1 }
 
-energie:                   # Knopf „Strom“, ohne diesen Block aus. Sensoren in W oder kW
+energie:                   # Knopf „Strom“, ohne diesen Block aus. Sensoren in W oder kW. Kurz: energie: true nimmt das Energie-Dashboard
   pv: [sensor.beispiel_pv]
   netz: sensor.beispiel_netz            # + Bezug, - Einspeisung. Andersherum: { entity: …, umgekehrt: true }
   akku: { entity: sensor.beispiel_akku, stand: sensor.beispiel_ladestand }

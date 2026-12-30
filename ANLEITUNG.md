@@ -197,6 +197,46 @@ licht:
 
 Sitzt der Wert in einem Attribut, etwa bei einem Thermostat, geht `{ entity: climate.beispiel_heizung, attribute: current_temperature, x: 1, z: 2 }`.
 
+### Luftfeuchte
+
+Trägst du bei einem Raum `feuchte` ein, bekommt die Ansicht „Wärme“ einen Umschalter zwischen Temperatur und Luftfeuchte. Trockene Räume sind orange, angenehme grün, feuchte blau.
+
+```yaml
+waerme:
+  feuchte: { min: 30, max: 70 }      # freiwillig, Prozent. Das sind die Vorgaben
+  etagen:
+    eg:
+      - name: Küche
+        boden: eg_boden_kueche
+        punkte:
+          - { entity: sensor.beispiel_temperatur, x: 2.2, z: 1 }
+        feuchte: sensor.beispiel_luftfeuchte
+```
+
+- **Ort:** Ohne Angabe steht der Wert dort, wo derselbe Sensor schon ein Symbol hat, sonst beim Temperaturfühler des Raums, sonst in der Raummitte. Genau setzt du ihn mit `feuchte: { entity: sensor.beispiel_luftfeuchte, x: 2, z: 1 }`.
+- **Mehrere Fühler:** `feuchte: [sensor.beispiel_a, sensor.beispiel_b]`.
+- **Raum antippen:** Die Luftfeuchte steht dann neben der Temperatur.
+- Auf Etagen ohne Feuchtefühler erscheint kein Umschalter.
+
+### CO₂
+
+Eine Zeile `co2` je Raum, der Umschalter bekommt dann „CO₂“ dazu:
+
+```yaml
+waerme:
+  co2: { warnung: 1000, alarm: 2000 }     # freiwillig, ppm. Das sind die Vorgaben
+  etagen:
+    eg:
+      - name: Küche
+        boden: eg_boden_kueche
+        punkte: []
+        co2: sensor.beispiel_co2
+```
+
+- Bis `warnung` ist der Boden grün, darüber gelb, über `alarm` rot.
+- Liegt ein Raum über `warnung`, steht der Wert auch ohne die Ansicht „Wärme“ im Raum, gelb oder rot. Eine Nachricht schickt die Karte nicht, dafür nimmst du eine Automation.
+- Ort und mehrere Fühler gehen wie bei der Luftfeuchte.
+
 Was beim Antippen eines Raums fehlt, weil es im Modell keinen Platz hat, ergänzt du so:
 
 ```yaml
@@ -271,6 +311,16 @@ leckagen:
 
 ![Leitungen zwischen Dach, Netz, Akku und Haus](bilder/strom.png)
 
+Hast du in Home Assistant das Energie-Dashboard eingerichtet, genügt:
+
+```yaml
+energie: true
+```
+
+Solar, Netz, Akku und Geräte kommen dann aus **Einstellungen, Dashboards, Energie**. Dort muss jeweils auch der **Leistungssensor** (W oder kW) eingetragen sein, der Zählerstand in kWh reicht nicht. Was fehlt, steht im Blatt hinter der Zusammenfassung. Änderst du dort etwas, tippe in der Karte einmal auf „Strom“.
+
+Lieber selbst eintragen? Sobald `pv`, `netz`, `akku` oder `haus` in der YAML steht, gilt nur noch die YAML:
+
 ```yaml
 energie:
   pv: [sensor.beispiel_dach, sensor.beispiel_balkon]
@@ -281,6 +331,7 @@ energie:
 - Gebraucht wird Leistung in W oder kW, nicht der Zählerstand in kWh.
 - Vorzeichen andersherum: `netz: { entity: sensor.beispiel_zaehler, umgekehrt: true }`, genauso beim Akku.
 - Zwei Sensoren statt einem: `netz: { bezug: sensor.beispiel_a, einspeisung: sensor.beispiel_b }`, beim Akku `entladen` und `laden`.
+- „Gerade 83 % autark“ heißt: So viel vom Verbrauch kommt in diesem Moment nicht aus dem Netz.
 - Den Hausverbrauch rechnet die Karte. Eigener Sensor: `haus: sensor.beispiel_verbrauch`.
 - Verbraucher findet sie selbst, wenn ein Gerät oder Symbol genau einen Leistungssensor hat. Eine eigene Liste ersetzt das:
 

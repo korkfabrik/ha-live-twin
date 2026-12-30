@@ -1,2 +1,4 @@
-- Das Wetterblatt zeigt den UV-Index mit Stufe, zum Beispiel „6,4, hoch“
-- Liefert deine Wetter-Entität den Wert mit, erscheint er von selbst. Sonst trägst du deinen Sensor ein: `uv: sensor.beispiel_uv` unter `wetter:`
+- Neu: Luftfeuchte und CO₂. Die Ansicht „Wärme“ färbt die Räume auf Wunsch danach. Dafür je Raum `feuchte: sensor.beispiel_luftfeuchte` und `co2: sensor.beispiel_co2` unter `waerme` eintragen
+- Liegt CO₂ über 1000 ppm, steht der Wert immer im Raum, über 2000 ppm in Rot. Beide Schwellen kannst du ändern
+- Strom ohne Tipparbeit: `energie: true` übernimmt Solar, Netz, Akku und Geräte aus dem Energie-Dashboard von Home Assistant. Dort muss der Leistungssensor eingetragen sein
+- Die Strom-Karte zeigt, wie viel Prozent gerade nicht aus dem Netz kommen
