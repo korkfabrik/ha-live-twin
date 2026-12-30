@@ -1,4 +1,2 @@
-- Bedienung aufgeräumt: Am Tablet und PC stehen die Etagen jetzt als Stapel unten links, oben bleiben nur Titel und Ansichten. Nichts wird mehr abgeschnitten
-- Der Stromverbrauch steht oben rechts unter dem Wetter, Antippen zeigt die Verbraucher
-- Fensterscheiben bleiben durchsichtig, wenn im Raum Licht brennt. Bisher wurden sie gelb, wenn sie in der YAML an einer Lampe hingen
-- Am Handy bleibt die Leiste wie gewohnt unten
+- Neu: Nachts steht der Mond in der Hausübersicht dort, wo er wirklich steht, mit der richtigen Phase. Er wirft schwaches Licht und Schatten
+- Antippen oder die Zeile „Mond“ im Wetterblatt zeigt Phase, Richtung, Auf- und Untergang. Gerechnet aus Uhrzeit und Standort, ohne Integration. Abschalten mit `mond: false`

@@ -523,6 +523,14 @@ personen: true             # oder eine Auswahl: [person.beispiel_a, person.beisp
 
 Oben rechts stehen dann Bild oder Anfangsbuchstaben von allen, die zu Hause sind. Antippen zeigt alle Personen und wo sie sind. In der Ruheansicht bleibt das verborgen. Bedenke, dass es am Wandtablet jeder sieht.
 
+### Mond
+
+Nachts steht der Mond in der Übersicht dort, wo er wirklich steht, mit der richtigen Phase. Er wirft schwaches Licht und Schatten. Antippen zeigt Phase, Richtung, Auf- und Untergang. Die Karte rechnet das aus Uhrzeit und Standort in Home Assistant, eine Integration brauchst du nicht.
+
+- Steht er auf deiner Seite des Hauses, also hinter dir, siehst du ihn erst, wenn du das Haus drehst. Im Wetterblatt steht er immer.
+- `sonne: { nord: … }` gilt auch für den Mond. Mit `sonne: false` oder `leistung: niedrig` gibt es keinen.
+- `mond: false` schaltet ihn ab.
+
 ## 14. Wenn etwas nicht klappt
 
 **Zuerst die Diagnose:** „Geräte“ antippen, dann unten rechts die Versionsnummer. Dort steht, welche Entitäten es in Home Assistant nicht gibt und welche Objektnamen im Modell fehlen. Öffne vorher jede Etage einmal, erst dann kennt die Karte alle Modelle.
