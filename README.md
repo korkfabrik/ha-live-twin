@@ -31,7 +31,7 @@ Läuft am Handy und am Tablet, hell und dunkel. Es wird nichts von fremden Serve
 ## Loslegen
 
 1. In Home Assistant (ab 2026.11) **Einstellungen, Marketplace, „Add from link“**. Dieses Repo eintragen, Typ Dashboard. Ältere Versionen: HACS, „Benutzerdefinierte Repositories“.
-2. Modell nach `/config/www/haus/` legen.
+2. Genauso die Integration **[HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core)** einrichten, Typ Integration, und dort dein Modell hochladen. So bekommen es nur angemeldete Nutzer.
 3. Manuelle Karte anlegen:
 
 ```yaml
@@ -39,11 +39,9 @@ type: custom:haus-3d-karte
 etagen:
   - id: eg
     name: Erdgeschoss
-    modell: /local/haus/eg.glb?v=1
+    modell: /api/live_twin/eg.glb
 ```
 
 Wie es weitergeht, steht Schritt für Schritt in der **[Anleitung](ANLEITUNG.md)**.
-
-> Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Mit [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen dein Modell nur angemeldete Nutzer.
 
 Alle Rechte vorbehalten. Fremde Bibliotheken stehen in [`LIZENZEN.md`](LIZENZEN.md). Die Bilder zeigen ein Beispielhaus.

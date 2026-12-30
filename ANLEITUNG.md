@@ -28,9 +28,29 @@ Ein vollständiges Beispiel am Stück liegt in [`beispiel/karte.yaml`](beispiel/
 
 1. In Home Assistant (ab 2026.11) Einstellungen, Marketplace öffnen und „Add from link“ wählen. `https://github.com/korkfabrik/ha-live-twin` eintragen, Typ Dashboard. Dafür fragt Home Assistant einmal nach einer Anmeldung bei GitHub. In älteren Versionen geht dasselbe in HACS unter „Benutzerdefinierte Repositories“.
 2. Karte installieren und die Seite neu laden. Die Ressource wird von selbst eingetragen, außer du verwaltest sie in YAML.
-3. Modelle nach `/config/www/haus/` legen, nicht nach `www/community/`. Den Ordner ersetzt jedes Update.
 
-**Wer kann dein Modell sehen?** Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Wer deine Adresse und den Dateinamen kennt, kann das Modell herunterladen. Mit der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen es nur angemeldete Nutzer.
+### Modelle einspielen: mit der Integration
+
+Dein Modell zeigt Grundriss, Fenster und Türen. Die Integration **[HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core)** gibt es nur an angemeldete Nutzer heraus. Das ist der empfohlene Weg.
+
+1. Wieder „Add from link“: `https://github.com/korkfabrik/ha-live-twin-core`, Typ Integration. Danach Home Assistant neu starten.
+2. Einstellungen, Geräte & Dienste, Integration hinzufügen, „HA Live Twin Core“. Den Ordner mit neuen Modellen kannst du leer lassen.
+3. Dort auf das Zahnrad, „Modell hochladen“. Erlaubt sind `.glb` und `.glb.gz`. Aus `eg.glb` wird die Adresse `/api/live_twin/eg.glb`, sie kommt später in die YAML.
+
+Modelle lassen sich auch von einer Netzwerkfreigabe holen, wie das geht, steht in der [Beschreibung der Integration](https://github.com/korkfabrik/ha-live-twin-core#drei-wege-für-neue-modelle).
+
+<details>
+<summary>Ohne Integration, ohne Schutz</summary>
+
+Die Karte läuft auch mit Modellen aus `/config/www/haus/`. In der YAML heißt die Adresse dann `/local/haus/eg.glb?v=1`. Änderst du das Modell, zähl `v` hoch, sonst zeigt der Browser das alte.
+
+Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus: Wer deine Adresse und den Dateinamen kennt, kann das Modell herunterladen. Nimm nicht `www/community/`, diesen Ordner ersetzt jedes Update.
+
+**Später umsteigen:** Modelle über die Integration hochladen, in der YAML `/local/haus/eg.glb?v=1` durch `/api/live_twin/eg.glb` ersetzen, jede Etage einmal öffnen und erst dann die alten Dateien unter `/config/www/` löschen.
+
+</details>
+
+### Updates und alte Fassungen
 
 **Updates** stehen unter Einstellungen bei den anderen, manchmal erst nach 48 Stunden. Danach die Seite neu laden.
 
@@ -45,10 +65,10 @@ type: custom:haus-3d-karte
 etagen:
   - id: eg
     name: Erdgeschoss
-    modell: /local/haus/eg.glb?v=1
+    modell: /api/live_twin/eg.glb
 ```
 
-`/local/haus/eg.glb` ist die Datei `/config/www/haus/eg.glb`. Änderst du das Modell, zähl `v` hoch, sonst zeigt der Browser das alte. Mit der Integration HA Live Twin Core heißt der Pfad `/api/live_twin/eg.glb`, dort entfällt `?v=`.
+`/api/live_twin/eg.glb` ist das Modell `eg`, das du über die [Integration](#modelle-einspielen-mit-der-integration) hochgeladen hast. Ein neues Modell erscheint beim nächsten Laden der Seite.
 
 Mehrere Etagen und eine Ansicht vom ganzen Haus:
 
@@ -56,12 +76,12 @@ Mehrere Etagen und eine Ansicht vom ganzen Haus:
 start: eg                  # welche Etage zuerst zu sehen ist
 uebersicht: haus           # hier erscheinen Störungen aller Etagen und die Stromleitungen
 etagen:
-  - { id: haus, name: Haus, modell: "/local/haus/haus.glb?v=1" }
-  - { id: eg, name: EG, titel: Erdgeschoss, modell: "/local/haus/eg.glb?v=1" }
-  - { id: og, name: OG, titel: Obergeschoss, modell: "/local/haus/og.glb?v=1" }
+  - { id: haus, name: Haus, modell: "/api/live_twin/haus.glb" }
+  - { id: eg, name: EG, titel: Erdgeschoss, modell: "/api/live_twin/eg.glb" }
+  - { id: og, name: OG, titel: Obergeschoss, modell: "/api/live_twin/og.glb" }
 ```
 
-`id` denkst du dir aus. Überall, wo später `etage:` steht, ist genau diese `id` gemeint. `name` steht auf dem Knopf, `titel` als Überschrift. In geschweiften Klammern braucht ein Pfad mit `?` Anführungszeichen.
+`id` denkst du dir aus. Überall, wo später `etage:` steht, ist genau diese `id` gemeint. `name` steht auf dem Knopf, `titel` als Überschrift.
 
 ## 2. Objektnamen und Koordinaten finden
 
@@ -342,7 +362,7 @@ Eine feste Startansicht je Etage gibst du mit `ansicht` an, sonst passt die Kart
 ```yaml
 etagen:
   - id: eg
-    modell: /local/haus/eg.glb?v=1
+    modell: /api/live_twin/eg.glb
     ansicht: { kamera: [4, 11, 9], ziel: [0, 0, 0] }   # x, y, z wie oben
 ```
 
@@ -354,8 +374,9 @@ etagen:
 |---|---|
 | Kasten mit „haus-3d-karte: …“ | Die Meldung nennt Block und Feld, die nicht passen |
 | Ein Block tut gar nichts | Schreibfehler im Feldnamen oder falsch eingerückt. Unbekannte Felder übergeht die Karte ohne Meldung |
-| „Modell nicht geladen (HTTP 404)“ | Pfad oder Dateiname falsch. `/local/` heißt `/config/www/` |
-| Noch das alte Modell | `?v=` hochzählen |
+| „Datei liegt nicht in /config/live_twin …“ | Die Integration ist nicht eingerichtet, oder das Modell heißt dort anders als in der YAML |
+| „Modell nicht geladen (HTTP 404)“ | Nur bei `/local/…`: Pfad oder Dateiname falsch. `/local/` heißt `/config/www/` |
+| Noch das alte Modell | Seite neu laden. Bei `/local/…` zusätzlich `?v=` hochzählen |
 | Symbol sitzt falsch | Y und Z vertauscht oder das Minus vergessen, siehe [Abschnitt 2](#2-objektnamen-und-koordinaten-finden) |
 | Lampe leuchtet nicht | Objektname prüfen. Bei `switch` fehlt `leuchten: true` |
 | Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume` |

@@ -6,10 +6,10 @@ leistung: normal           # niedrig: für alte Tablets, gröberes Bild, ohne Li
 etagen:
   - id: haus
     name: Haus
-    modell: /local/haus/haus.glb?v=1   # v hochzählen, wenn sich das Modell ändert
+    modell: /api/live_twin/haus.glb   # aus der Integration HA Live Twin Core
   - id: eg
     name: Erdgeschoss
-    modell: /local/haus/eg.glb?v=1
+    modell: /api/live_twin/eg.glb
     ansicht:               # optional, sonst wird das Modell eingepasst
       kamera: [4, 11, 9]
       ziel: [0, 0, 0]
