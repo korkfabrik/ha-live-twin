@@ -52,17 +52,19 @@ Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus: Wer dein
 
 ### YAML von der Netzwerkfreigabe
 
-Erzeugst du Modelle und YAML zusammen, etwa aus Blender, muss die YAML nicht im Dashboard stehen. Leg sie als `karte.yaml` neben die Modelle auf die Netzwerkfreigabe. Die Integration (ab 0.2.0) bietet beides zusammen als Update „Hausmodelle“ an. Im Dashboard bleibt nur:
+Erzeugst du Modelle und YAML zusammen, etwa aus Blender, muss die YAML nicht im Dashboard stehen. Leg sie neben die Modelle auf die Netzwerkfreigabe. Der Dateiname ist frei, nur die Endung muss `.yaml` sein. Die Integration (ab 0.3.0) erkennt sie am Inhalt und bietet beides zusammen als Update „Hausmodelle“ an. Im Dashboard bleibt nur:
 
 ```yaml
 type: custom:ha-live-twin
-datei: /api/live_twin/karte.yaml
+datei: /api/live_twin/karte.yaml      # hier dein Dateiname
 ```
 
-- **Inhalt:** In `karte.yaml` steht dasselbe wie sonst im Dashboard, auch der frühere Aufbau mit `karte` geht. Speichere sie als UTF-8.
+Die fertige Adresse steht beim Zahnrad der Integration.
+
+- **Inhalt:** In der Datei steht dasselbe wie sonst im Dashboard, auch der frühere Aufbau mit `karte` geht. Speichere sie als UTF-8.
 - **Abweichungen:** Was im Dashboard neben `datei` steht, geht vor. So bekommt ein altes Tablet `leistung: niedrig`, ohne dass du eine zweite Datei brauchst. Ersetzt wird immer der ganze Block.
 - **Fehler:** Eine YAML mit Schreibfehlern wird nicht übernommen, die bisherige läuft weiter. Passt nur ein Feld nicht, etwa eine Etage ohne Modell, zeigt die Karte die Meldung an.
-- **Ohne Freigabe:** Du kannst die Datei auch selbst nach `/config/live_twin/karte.yaml` legen.
+- **Ohne Freigabe:** Du kannst die Datei auch selbst nach `/config/live_twin/` legen.
 - `!secret` und `!include` gehen darin nicht.
 
 Lade nach dem Update das Dashboard neu.
