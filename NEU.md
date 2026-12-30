@@ -1,3 +1,3 @@
-- Statuszeile: „Alles gut“ oder was los ist. Antippen zeigt Meldungen, offene Fenster und Lichter im ganzen Haus
-- Raum antippen: Helligkeit, Lichter, Rollläden und Geräte dieses Raums. Fehlendes ergänzt der Block `raeume`, siehe `beispiel/karte.yaml`
-- Rückgängig: Nach jedem Schalten sechs Sekunden lang, auch mit Helligkeit und Farbe
+- Ruheansicht fürs Wandtablet: nach einigen Minuten große Uhr, Datum, Außentemperatur und das ganze Haus. Einschalten mit `ruhe: true`, Einstellungen in `beispiel/karte.yaml`
+- Die erste Berührung weckt nur. Rauch, Kohlenmonoxid, Gas, Hitze, Wasser und eine eingetragene Klingel wecken ebenfalls
+- Ohne den Block `ruhe` ändert sich nichts

@@ -78,6 +78,11 @@ leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Model
 rauchmelder:               # art: rauch (Vorgabe), kohlenmonoxid, gas, hitze
   - { etage: eg, entity: binary_sensor.beispiel_rauch, name: Wohnen, x: -1.8, "y": 2.3, z: 1 }
 
+ruhe:                      # Ruheansicht fürs Wandtablet, ohne diesen Block aus
+  nach: 5                  # Minuten ohne Berührung
+  temperatur: weather.beispiel_wetter
+  wecken: [binary_sensor.beispiel_klingel]
+
 uebersicht: haus           # hier erscheinen Störungen aller Etagen
 zwilling:
   batterie_min: 15
