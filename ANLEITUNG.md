@@ -156,6 +156,8 @@ schalter:
 | `farbe` | feste Lichtfarbe, z. B. `"#ffd9a0"` | Farbe aus Home Assistant, sonst Warmweiß |
 | `farben` | Farbe je Zustand. Geht nicht zusammen mit `leuchten` | keine |
 
+Hängt eine Fensterscheibe an einer Lampe, bleibt sie durchsichtig: Das Licht im Raum sieht man durch das Glas. Bei anderen Entitäten tönt `farben` die Scheibe nur.
+
 `schalten` geht nur bei `light`, `switch`, `input_boolean` und `fan`. Schlösser und Tore öffnen aus Vorsicht immer nur das Info-Fenster.
 
 ## 4. Symbole und Messwerte

@@ -1,4 +1,4 @@
-- Neu: Die Karte zeigt, was gerade arbeitet. Saug- und Mähroboter bekommen von selbst ein Schild, Antippen zeigt Start, Pause und „Zur Station“
-- 3D-Drucker, Waschmaschine und Spülmaschine trägst du unter `laeuft` ein, mit dem Zustand oder nur mit dem Leistungssensor. Dann stehen Fortschritt oder Endzeit am Gerät und danach „fertig“
-- Der Satz zum Stand listet beim Antippen alles auf, was gerade läuft
-- Hat ein Gerät eine Kamera, zeigt das Blatt auf Wunsch ihr Bild, mit Knopf zum Einschalten
+- Bedienung aufgeräumt: Am Tablet und PC stehen die Etagen jetzt als Stapel unten links, oben bleiben nur Titel und Ansichten. Nichts wird mehr abgeschnitten
+- Der Stromverbrauch steht oben rechts unter dem Wetter, Antippen zeigt die Verbraucher
+- Fensterscheiben bleiben durchsichtig, wenn im Raum Licht brennt. Bisher wurden sie gelb, wenn sie in der YAML an einer Lampe hingen
+- Am Handy bleibt die Leiste wie gewohnt unten
