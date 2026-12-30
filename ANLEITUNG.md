@@ -1,4 +1,8 @@
-# Die YAML schreiben
+# Anleitung
+
+![Erdgeschoss des Beispielhauses mit zwei leuchtenden Lampen](bilder/licht.png)
+
+Erst [einbauen](#einbauen-und-aktualisieren), dann die YAML schreiben.
 
 Fang mit dem kleinsten Stück an und häng Block für Block an. Jeder Block ist freiwillig, nur `etagen` muss sein. Nach jedem Schritt speichern und ansehen, dann weißt du bei einem Fehler, woher er kommt.
 
@@ -12,11 +16,24 @@ Fang mit dem kleinsten Stück an und häng Block für Block an. Jeder Block ist 
 8. [Rauch, Kohlenmonoxid, Wasser](#8-rauch-kohlenmonoxid-wasser)
 9. [Strom](#9-strom)
 10. [Ruheansicht fürs Wandtablet](#10-ruheansicht-fürs-wandtablet)
-11. [Aussehen und alte Tablets](#11-aussehen-und-alte-tablets)
-12. [Wenn etwas nicht klappt](#12-wenn-etwas-nicht-klappt)
-13. [Deine YAML hat noch den Block `karte`](#13-deine-yaml-hat-noch-den-block-karte)
+11. [Wetter](#11-wetter)
+12. [Aussehen und alte Tablets](#12-aussehen-und-alte-tablets)
+13. [Wenn etwas nicht klappt](#13-wenn-etwas-nicht-klappt)
+14. [Deine YAML hat noch den Block `karte`](#14-deine-yaml-hat-noch-den-block-karte)
 
 Ein vollständiges Beispiel am Stück liegt in [`beispiel/karte.yaml`](beispiel/karte.yaml). Alle Namen mit `beispiel` ersetzt du durch deine eigenen.
+
+## Einbauen und aktualisieren
+
+1. In Home Assistant (ab 2026.11) Einstellungen, Marketplace öffnen und „Add from link“ wählen. `https://github.com/korkfabrik/ha-live-twin` eintragen, Typ Dashboard. Dafür fragt Home Assistant einmal nach einer Anmeldung bei GitHub. In älteren Versionen geht dasselbe in HACS unter „Benutzerdefinierte Repositories“.
+2. Karte installieren und die Seite neu laden. Die Ressource wird von selbst eingetragen, außer du verwaltest sie in YAML.
+3. Modelle nach `/config/www/haus/` legen, nicht nach `www/community/`. Den Ordner ersetzt jedes Update.
+
+**Wer kann dein Modell sehen?** Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Wer deine Adresse und den Dateinamen kennt, kann das Modell herunterladen. Mit der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen es nur angemeldete Nutzer.
+
+**Updates** stehen unter Einstellungen bei den anderen, manchmal erst nach 48 Stunden. Danach die Seite neu laden.
+
+**Früher von Hand eingespielt?** Dann lösche unter Einstellungen, Dashboards, Ressourcen den alten Eintrag mit `/local/`. Sonst kann weiter die alte Version laufen.
 
 ## 1. Das Kleinste, was läuft
 
@@ -116,6 +133,8 @@ Bewegungsmelder (Geräteklasse `motion`, `occupancy` oder `presence`) lassen zus
 
 ## 5. Räume und Wärmekarte
 
+![Wärmekarte im Erdgeschoss](bilder/waerme.png)
+
 Die Karte erkennt Räume an ihren Bodenflächen. Jeder Raum braucht dafür im Modell ein eigenes Bodenteil. Trägst du sie ein, kannst du Räume antippen, Licht bleibt hinter Wänden, und die Wärmekarte funktioniert.
 
 ```yaml
@@ -208,6 +227,8 @@ leckagen:
 
 ## 9. Strom
 
+![Leitungen zwischen Dach, Netz, Akku und Haus](bilder/strom.png)
+
 ```yaml
 energie:
   pv: [sensor.beispiel_dach, sensor.beispiel_balkon]
@@ -231,18 +252,49 @@ energie:
 
 ## 10. Ruheansicht fürs Wandtablet
 
+![Große Uhr neben dem Haus](bilder/ruhe.png)
+
 `ruhe: true` genügt. Mit allen Angaben:
 
 ```yaml
 ruhe:
   nach: 5                              # Minuten ohne Berührung
-  temperatur: weather.beispiel_wetter  # oder ein sensor
+  temperatur: weather.beispiel_wetter  # oder ein sensor. Nicht nötig, wenn es den Block wetter gibt
   wecken: [binary_sensor.beispiel_klingel]
   etage: haus                          # ohne Angabe die Übersicht
   handy: false                         # true: auch auf Karten unter 760 Pixel Breite
 ```
 
-## 11. Aussehen und alte Tablets
+## 11. Wetter
+
+![Beispielhaus im Schnee](bilder/wetter.png)
+
+`wetter: weather.beispiel_wetter` genügt. Du bekommst einen Knopf mit der Temperatur, Antippen zeigt die nächsten Stunden. In der Übersicht siehst du Regen, Schnee, Nebel und Gewitter am Haus, auf den Etagen nur den Knopf. Wolken schwächen Sonne und Schatten ab.
+
+Hast du eine eigene Wetterstation, gehen ihre Werte vor. Jede Zeile ist freiwillig:
+
+```yaml
+wetter:
+  entity: weather.beispiel_wetter
+  temperatur: sensor.beispiel_aussen
+  gefuehlt: sensor.beispiel_gefuehlt
+  feuchte: sensor.beispiel_aussenfeuchte
+  regen: sensor.beispiel_regenrate          # mm/h, oder ein binary_sensor
+  wind: sensor.beispiel_wind
+  windrichtung: sensor.beispiel_windrichtung   # Grad, neigt den Regen
+  einstrahlung: sensor.beispiel_einstrahlung   # W/m² oder lx, daraus rechnet die Karte die Wolken
+  schneehoehe: sensor.beispiel_schnee       # cm
+  effekte: true            # false: nur Knopf und Vorhersage
+  bewegung: true           # false: kein fallender Regen oder Schnee, für alte Tablets
+```
+
+- `regen` ist die Regenrate, nicht die Menge des Tages. Ein Sensor in `mm` wird abgelehnt, der Grund steht im Blatt hinter dem Knopf.
+- Misst dein Regenmesser 0, regnet es in der Karte nicht, auch wenn der Wetterdienst Regen meldet. Schnee übernimmt sie weiter vom Wetterdienst, weil Regenmesser bei Frost nichts messen.
+- Ohne `schneehoehe` liegt Schnee nur, solange es schneit.
+- Bei `leistung: niedrig` fällt nichts, und Schnee bleibt nicht liegen. Fallenden Regen und Schnee schaltet `bewegung: true` wieder ein.
+- Bei „Bewegung reduzieren“ am Gerät fällt ebenfalls nichts.
+
+## 12. Aussehen und alte Tablets
 
 ```yaml
 hoehe: 70vh                # oder eine Zahl in Pixeln
@@ -269,7 +321,7 @@ etagen:
     ansicht: { kamera: [4, 11, 9], ziel: [0, 0, 0] }   # x, y, z wie oben
 ```
 
-## 12. Wenn etwas nicht klappt
+## 13. Wenn etwas nicht klappt
 
 **Zuerst die Diagnose:** „Geräte“ antippen, dann unten rechts die Versionsnummer. Dort steht, welche Entitäten es in Home Assistant nicht gibt und welche Objektnamen im Modell fehlen. Öffne vorher jede Etage einmal, erst dann kennt die Karte alle Modelle.
 
@@ -282,10 +334,11 @@ etagen:
 | Symbol sitzt falsch | Y und Z vertauscht oder das Minus vergessen, siehe [Abschnitt 2](#2-objektnamen-und-koordinaten-finden) |
 | Lampe leuchtet nicht | Objektname prüfen. Bei `switch` fehlt `leuchten: true` |
 | Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume` |
+| Es regnet draußen, aber nicht in der Karte | Regen fällt nur in der Übersicht. Oder dein Regenmesser meldet 0, er geht vor |
 | Haus „unbekannt“ beim Strom | Ein Sensor antwortet nicht oder ein Vorzeichen ist falsch. Der Grund steht in der Liste |
 | Neue Version, alte Karte | Seite neu laden, am Handy die App ganz schließen |
 
-## 13. Deine YAML hat noch den Block `karte`
+## 14. Deine YAML hat noch den Block `karte`
 
 Der frühere Aufbau mit `karte`, `floors`, `markers` und `interactive_objects` läuft weiter, umschreiben musst du nichts. Neue Blöcke kommen auf die oberste Ebene, neben `karte` und nicht hinein:
 

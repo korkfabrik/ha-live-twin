@@ -1,24 +1,48 @@
 # HA Live Twin
 
-Karte für Home Assistant, die ein eigenes 3D-Hausmodell (GLB) zeigt: Lampen mit Licht und Schatten, Sonnenstand, Wärmekarte, Rollläden, Geräte und Störungen. Modell und Konfiguration bringst du selbst mit, hier liegt nur die fertige Karte.
+**Dein Haus in 3D als Karte für Home Assistant.** Du bringst dein eigenes Modell mit (GLB, etwa aus Blender). Die Karte verbindet es mit deinen Geräten.
 
-## Einrichten
+**[Anleitung](ANLEITUNG.md)** · [Beispiel-YAML](beispiel/karte.yaml) · [Integration für geschützte Modelle](https://github.com/korkfabrik/ha-live-twin-core)
 
-1. In Home Assistant (ab 2026.11) Einstellungen, Marketplace öffnen und „Add from link“ wählen. Die Adresse dieses Repos eintragen, Typ Dashboard. Dafür fragt Home Assistant einmal nach einer Anmeldung bei GitHub. In älteren Versionen geht dasselbe in HACS unter „Benutzerdefinierte Repositories“.
-2. Die Karte installieren und die Seite neu laden. Die Ressource wird von selbst eingetragen, außer du verwaltest sie in YAML.
-3. Modelle nach `/config/www/haus/` legen, nicht nach `www/community/`. Der Ordner wird bei jedem Update ersetzt.
-4. Manuelle Karte anlegen. Wie die YAML aufgebaut ist, steht Schritt für Schritt in der [Anleitung](ANLEITUNG.md), alles am Stück in [`beispiel/karte.yaml`](beispiel/karte.yaml).
+![Erdgeschoss von oben, zwei Lampen leuchten in ihren Räumen](bilder/licht.png)
 
-Hast du die Karte vorher von Hand eingespielt, lösche unter Einstellungen, Dashboards, Ressourcen den alten Eintrag mit `/local/`. Sonst kann weiter die alte Version laufen.
+| | |
+|:---:|:---:|
+| ![Haus im Schnee](bilder/wetter.png)<br>**Wetter** mit Regen, Schnee und Vorhersage | ![Wärmekarte im Erdgeschoss](bilder/waerme.png)<br>**Wärmekarte** aus deinen Fühlern |
+| ![Stromleitungen am Haus](bilder/strom.png)<br>**Strom** zwischen Dach, Akku, Netz und Haus | ![Ruheansicht mit Uhr](bilder/ruhe.png)<br>**Ruheansicht** fürs Wandtablet |
 
-## Gut zu wissen
+## Was die Karte kann
 
-Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Wer deine Adresse und den Dateinamen kennt, kann ein Modell dort herunterladen. Mit der Integration [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen es nur angemeldete Nutzer.
+| | |
+|---|---|
+| 💡 [Lampen](ANLEITUNG.md#3-lampen-und-schalter) | Im Modell antippen und schalten. Das Licht fällt auf Wände und Böden, mit Schatten |
+| 🏠 [Räume](ANLEITUNG.md#5-räume-und-wärmekarte) | Raum antippen: Lichter, Helligkeit, Rollläden und Geräte. Dazu die Wärmekarte |
+| ☀️ [Sonne](ANLEITUNG.md#12-aussehen-und-alte-tablets) | Echter Sonnenstand mit Schatten, der ganze Tag im Zeitraffer |
+| 🌧️ [Wetter](ANLEITUNG.md#11-wetter) | Regen, Schnee, Nebel und Gewitter am Haus, deine Wetterstation geht vor |
+| ⚡ [Strom](ANLEITUNG.md#9-strom) | Woher er kommt, wohin er geht und was gerade am meisten braucht |
+| 🚨 [Alarm](ANLEITUNG.md#8-rauch-kohlenmonoxid-wasser) | Rauch, Kohlenmonoxid und Wasser direkt am Einbauort |
+| 🔧 [Geräte](ANLEITUNG.md#7-geräte-und-störungen) | Datenblatt, Handbuch, Wartung, leere Batterien und Ausfälle |
+| 🪟 [Rollläden und Tore](ANLEITUNG.md#6-rollläden-und-tore) | Fahren im Modell mit |
+| 🌙 [Ruheansicht](ANLEITUNG.md#10-ruheansicht-fürs-wandtablet) | Große Uhr, bis jemand das Tablet berührt |
 
-## Update
+Läuft am Handy und am Tablet, hell und dunkel. Es wird nichts von fremden Servern geladen.
 
-Neue Versionen stehen unter Einstellungen bei den anderen Updates, bei Repos über Link nach bis zu 48 Stunden. Danach die Seite neu laden.
+## Loslegen
 
-## Rechte
+1. In Home Assistant (ab 2026.11) **Einstellungen, Marketplace, „Add from link“**. Dieses Repo eintragen, Typ Dashboard. Ältere Versionen: HACS, „Benutzerdefinierte Repositories“.
+2. Modell nach `/config/www/haus/` legen.
+3. Manuelle Karte anlegen:
 
-Alle Rechte vorbehalten. Enthaltene fremde Bibliotheken stehen in `LIZENZEN.md`.
+```yaml
+type: custom:haus-3d-karte
+etagen:
+  - id: eg
+    name: Erdgeschoss
+    modell: /local/haus/eg.glb?v=1
+```
+
+Wie es weitergeht, steht Schritt für Schritt in der **[Anleitung](ANLEITUNG.md)**.
+
+> Dateien unter `/config/www/` liefert Home Assistant ohne Anmeldung aus. Mit [HA Live Twin Core](https://github.com/korkfabrik/ha-live-twin-core) bekommen dein Modell nur angemeldete Nutzer.
+
+Alle Rechte vorbehalten. Fremde Bibliotheken stehen in [`LIZENZEN.md`](LIZENZEN.md). Die Bilder zeigen ein Beispielhaus.

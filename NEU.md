@@ -1,4 +1,5 @@
-- Strom: Leitungen zwischen Solar, Netz, Akku und Haus zeigen, woher der Strom kommt und wohin er geht. Der Hausverbrauch steht im Knopf
-- Liste „Was braucht gerade Strom?“ mit Balken, größte Verbraucher zuerst. Antippen führt zum Gerät
-- Einschalten mit dem Block `energie`, siehe `beispiel/karte.yaml`. Ohne ihn ändert sich nichts
-- Neu dabei: `ANLEITUNG.md` erklärt die YAML Schritt für Schritt
+- Wetter: Regen, Schnee, Nebel und Gewitter sind in der Übersicht am Haus zu sehen, Wolken schwächen Sonne und Schatten ab
+- Knopf mit Temperatur, Antippen zeigt die nächsten Stunden und einen Satz wie „Regen ab etwa 16 Uhr“
+- Messwerte der eigenen Wetterstation gehen vor
+- Einschalten mit `wetter: weather.…`, siehe Abschnitt 11 der Anleitung. Ohne ihn ändert sich nichts
+- Die README zeigt jetzt mit Bildern, was die Karte kann

@@ -83,6 +83,10 @@ energie:                   # Knopf „Strom“, ohne diesen Block aus. Sensoren 
   netz: sensor.beispiel_netz            # + Bezug, - Einspeisung. Andersherum: { entity: …, umgekehrt: true }
   akku: { entity: sensor.beispiel_akku, stand: sensor.beispiel_ladestand }
 
+wetter:                    # Knopf mit Temperatur, Regen und Schnee am Haus. Kurz: wetter: weather.beispiel_wetter
+  entity: weather.beispiel_wetter
+  regen: sensor.beispiel_regenrate   # freiwillig: eigene Wetterstation geht vor, Rate in mm/h
+
 ruhe:                      # Ruheansicht fürs Wandtablet, ohne diesen Block aus
   nach: 5                  # Minuten ohne Berührung
   temperatur: weather.beispiel_wetter
