@@ -237,6 +237,10 @@ waerme:
 - Liegt ein Raum über `warnung`, steht der Wert auch ohne die Ansicht „Wärme“ im Raum, gelb oder rot. Eine Nachricht schickt die Karte nicht, dafür nimmst du eine Automation.
 - Ort und mehrere Fühler gehen wie bei der Luftfeuchte.
 
+### Raum antippen
+
+Das Blatt zeigt Lichter, Rollläden und Geräte des Raums. Darunter stehen Kurven der letzten 24 Stunden für jeden eingetragenen Wert: Temperatur, Luftfeuchte und CO₂. Dafür muss Home Assistant den Verlauf dieser Sensoren aufzeichnen, das ist die Vorgabe.
+
 Was beim Antippen eines Raums fehlt, weil es im Modell keinen Platz hat, ergänzt du so:
 
 ```yaml
@@ -427,6 +431,7 @@ licht:
   nacht: 0.25
 bewegung: true             # false: Boden leuchtet nicht bei Bewegung
 raumblatt: true            # false: Räume lassen sich nicht antippen
+draufsicht: true           # Knopf „2D“: Haus senkrecht von oben. start: beginnt so, false: kein Knopf
 ```
 
 Den Wert für `nord` musst du nicht ausrechnen: Knopf „Sonne“, dann „Norden“, und schieben, bis die Schatten zu draußen passen. Die Karte zeigt dir die fertige Zeile.
@@ -439,6 +444,8 @@ etagen:
     modell: /api/live_twin/eg.glb
     ansicht: { kamera: [4, 11, 9], ziel: [0, 0, 0] }   # x, y, z wie oben
 ```
+
+**Von oben („2D“):** Du siehst dein Modell wie einen Grundriss, Lampen, Räume, Schilder und Wärmekarte funktionieren wie sonst. Ein Finger verschiebt, zwei Finger zoomen, gedreht wird hier nicht. Nochmal auf die Etage tippen holt das Haus zurück in die Mitte. Jedes Gerät merkt sich, welche Ansicht zuletzt an war. Ein altes Tablet entlastet das nicht, dafür gibt es `leistung: niedrig`.
 
 ## 14. Wenn etwas nicht klappt
 

@@ -1,4 +1,3 @@
-- Neu: Luftfeuchte und CO₂. Die Ansicht „Wärme“ färbt die Räume auf Wunsch danach. Dafür je Raum `feuchte: sensor.beispiel_luftfeuchte` und `co2: sensor.beispiel_co2` unter `waerme` eintragen
-- Liegt CO₂ über 1000 ppm, steht der Wert immer im Raum, über 2000 ppm in Rot. Beide Schwellen kannst du ändern
-- Strom ohne Tipparbeit: `energie: true` übernimmt Solar, Netz, Akku und Geräte aus dem Energie-Dashboard von Home Assistant. Dort muss der Leistungssensor eingetragen sein
-- Die Strom-Karte zeigt, wie viel Prozent gerade nicht aus dem Netz kommen
+- Neu: Beim Antippen eines Raums siehst du Temperatur, Luftfeuchte und CO₂ der letzten 24 Stunden als Kurven. Einzutragen ist dafür nichts, es gelten die Sensoren des Raums aus `waerme`
+- Antippen einer Kurve öffnet den ausführlichen Verlauf von Home Assistant
+- Neuer Knopf „2D“ zeigt dein Haus senkrecht von oben, wie einen Grundriss. Mit `draufsicht: start` beginnt die Karte so, mit `draufsicht: false` verschwindet der Knopf
