@@ -1,2 +1,3 @@
-- Neu: Nachts steht der Mond in der Hausübersicht dort, wo er wirklich steht, mit der richtigen Phase. Er wirft schwaches Licht und Schatten
-- Antippen oder die Zeile „Mond“ im Wetterblatt zeigt Phase, Richtung, Auf- und Untergang. Gerechnet aus Uhrzeit und Standort, ohne Integration. Abschalten mit `mond: false`
+- Neu: Der Garten geht mit den Jahreszeiten. Bäume blühen, werden im Herbst bunt und im Winter kahl. Einschalten mit `jahreszeiten: true`
+- Neu: Die Ansicht „Wärme“ hat den Umschalter „Heizen“. Räume, die gerade heizen, sind orange, dazu stehen Ist und Soll am Raum. Das gilt für Fußbodenheizung, Heizkörper und Klimageräte
+- Mit `bereiche: true` findet die Karte die Thermostate selbst. Meldet ein Thermostat nicht, ob er heizt, trägst du den Stellantrieb dazu ein: siehe Anleitung, Abschnitt „Heizen“

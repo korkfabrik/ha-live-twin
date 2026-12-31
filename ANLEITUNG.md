@@ -278,6 +278,32 @@ waerme:
 - Liegt ein Raum über `warnung`, steht der Wert auch ohne die Ansicht „Wärme“ im Raum, gelb oder rot. Eine Nachricht schickt die Karte nicht, dafür nimmst du eine Automation.
 - Ort und mehrere Fühler gehen wie bei der Luftfeuchte.
 
+### Heizen
+
+Der Umschalter „Heizen“ in der Ansicht „Wärme“ zeigt, welche Räume gerade heizen. Das gilt für Fußbodenheizung, Heizkörper und Klimageräte gleich: orange heizt, blau kühlt, grau macht Pause. Am Raum stehen Ist und Soll, etwa `20,5° → 22,0°`. Antippen öffnet den Thermostat, dort verstellst du ihn.
+
+- Mit `bereiche: true` geht das von selbst, sobald der Thermostat (`climate`) in Home Assistant einem Bereich zugeordnet ist.
+- Steht ein Thermostat schon unter `punkte`, gilt er auch hier.
+- Sonst trägst du ihn beim Raum ein:
+
+```yaml
+waerme:
+  etagen:
+    eg:
+      - name: Küche
+        boden: eg_boden_kueche
+        punkte: []
+        heizung: climate.beispiel_kueche
+```
+
+Manche Thermostate melden nicht, ob gerade geheizt wird. Der Raum bleibt dann hellgrau, geraten wird nichts. Gibt es für den Heizkreis einen Stellantrieb, ein Ventil oder einen Melder, trägst du ihn dazu ein. An, offen oder mehr als 0 % heißt „heizt“:
+
+```yaml
+        heizung: { entity: climate.beispiel_kueche, heizt: switch.beispiel_ventil_kueche }
+```
+
+Ohne Thermostat geht `heizung: { heizt: switch.beispiel_ventil_kueche }`. Mehrere Heizkreise schreibst du als Liste. `heizung: false` nimmt einen Raum aus.
+
 ### Raum antippen
 
 Das Blatt zeigt Lichter, Rollläden und Geräte des Raums. Darunter stehen Kurven der letzten 24 Stunden für jeden eingetragenen Wert: Temperatur, Luftfeuchte und CO₂. Dafür muss Home Assistant den Verlauf dieser Sensoren aufzeichnen, das ist die Vorgabe.
@@ -530,6 +556,30 @@ Nachts steht der Mond in der Übersicht dort, wo er wirklich steht, mit der rich
 - Steht er auf deiner Seite des Hauses, also hinter dir, siehst du ihn erst, wenn du das Haus drehst. Im Wetterblatt steht er immer.
 - `sonne: { nord: … }` gilt auch für den Mond. Mit `sonne: false` oder `leistung: niedrig` gibt es keinen.
 - `mond: false` schaltet ihn ab.
+
+### Jahreszeiten im Garten
+
+```yaml
+jahreszeiten: true
+```
+
+Der Garten geht dann mit dem Datum: Bäume blühen und treiben aus, werden im Herbst bunt und im Winter kahl, der Rasen wird fahl. Frühblüher und Blüten kommen und gehen. Hecken, Buchs und andere Immergrüne bleiben grün. Auf der Südhalbkugel läuft das Jahr versetzt. Mit einem anderen Datum unter „Sonne“ siehst du den Garten zu dieser Zeit.
+
+Die Karte erkennt Pflanzen am Namen im Modell, zum Beispiel `rasen`, `baum`, `krone`, `laub`, `strauch`, `hecke`, `bluete`, `lavendel`, `hortensie`, `graeser`, auch englisch (`tree`, `lawn`, `hedge`). Heißen sie anders, ordnest du sie zu:
+
+```yaml
+jahreszeiten:
+  zeigen: herbst           # freiwillig: hält eine Jahreszeit fest. frühling, sommer, herbst oder winter
+  laub: [garten_beispiel_a]
+  immergruen: [garten_beispiel_b]
+  rasen: []
+  gras: []
+  blueten: []
+  ignorieren: [garten_beispiel_c]
+```
+
+- Die Karte ändert nur Farben und blendet Teile aus. Kahle Bäume sind durchscheinende Kronen, Äste zeichnet sie nicht dazu.
+- Wie viele Pflanzen erkannt sind, steht in der Diagnose: „Geräte“ antippen, dann unten rechts die Versionsnummer.
 
 ## 14. Wenn etwas nicht klappt
 

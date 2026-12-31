@@ -39,6 +39,7 @@ licht:                     # alles freiwillig
   nacht: 0.25
   raeume: [og_boden_schlafen]        # Böden, die nicht schon unter waerme stehen
 
+jahreszeiten: true         # Garten nach Datum: Blüte, Laub, Herbstfarben, kahl im Winter
 sonne:                     # false schaltet sie ab
   nord: 0                  # Himmelsrichtung, in die im Modell hinten (-z) zeigt
   regler: true             # Knopf mit Uhrzeit, Handbetrieb, Norden und Zeitraffer
