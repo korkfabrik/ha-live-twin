@@ -1,3 +1,2 @@
-- Schneller: Zwischen Haus und Etagen wechselst du jetzt deutlich schneller, weil die Karte die zuletzt gezeigten Modelle im Speicher behält
-- Schneller: Beim Öffnen ist das Haus eher zu sehen, die Schatten der Lampen kommen kurz danach
-- Hast du ein neues Modell eingespielt, merkt die Karte das beim nächsten Wechsel und lädt es von selbst
+- Neu: Die Karte zeigt Modelle ohne Normalen richtig an, auch mit Sonnenschatten, Lampenlicht und Schnee. Bisher wurden sie schwarz. So exportierte Modelle sind oft deutlich kleiner und laden schneller
+- Modelle mit Normalen sehen aus wie bisher, umstellen musst du nichts

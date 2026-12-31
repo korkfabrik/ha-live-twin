@@ -547,7 +547,7 @@ Beim ersten Öffnen lädt und baut die Karte das Modell, das dauert je nach Grö
 
 Dauert das erste Laden zu lange, zeigt die Meldung, woran es liegt:
 
-- **„Modell wird geladen … %“ steht lange:** Die Verbindung bremst. Leg das Modell gepackt ab (`.glb.gz`) und nimm kleinere Bilder als Texturen.
+- **„Modell wird geladen … %“ steht lange:** Die Verbindung bremst. Leg das Modell gepackt ab (`.glb.gz`) und nimm kleinere Bilder als Texturen. Am meisten spart es, das Modell ohne Normalen zu exportieren und gleiche Eckpunkte zusammenzulegen. Die Karte errechnet die Normalen beim Zeichnen. Rundungen wirken dann kantig, wenn sie im Modell weich schattiert waren.
 - **„Modell wird aufgebaut“ steht lange:** Das Gerät bremst. Hier helfen weniger Dreiecke im Modell, vor allem bei Kleinteilen wie Steinen, Pflanzen und Möbelgestellen.
 
 ### Wer zu Hause ist
