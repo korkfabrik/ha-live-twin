@@ -1,3 +1,3 @@
-- Neu: Der Garten geht mit den Jahreszeiten. Bäume blühen, werden im Herbst bunt und im Winter kahl. Einschalten mit `jahreszeiten: true`
-- Neu: Die Ansicht „Wärme“ hat den Umschalter „Heizen“. Räume, die gerade heizen, sind orange, dazu stehen Ist und Soll am Raum. Das gilt für Fußbodenheizung, Heizkörper und Klimageräte
-- Mit `bereiche: true` findet die Karte die Thermostate selbst. Meldet ein Thermostat nicht, ob er heizt, trägst du den Stellantrieb dazu ein: siehe Anleitung, Abschnitt „Heizen“
+- Schneller: Zwischen Haus und Etagen wechselst du jetzt deutlich schneller, weil die Karte die zuletzt gezeigten Modelle im Speicher behält
+- Schneller: Beim Öffnen ist das Haus eher zu sehen, die Schatten der Lampen kommen kurz danach
+- Hast du ein neues Modell eingespielt, merkt die Karte das beim nächsten Wechsel und lädt es von selbst

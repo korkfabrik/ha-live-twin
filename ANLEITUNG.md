@@ -541,6 +541,15 @@ etagen:
 
 **Von oben („2D“):** Du siehst dein Modell wie einen Grundriss, Lampen, Räume, Schilder und Wärmekarte funktionieren wie sonst. Ein Finger verschiebt, zwei Finger zoomen, gedreht wird hier nicht. Nochmal auf die Etage tippen holt das Haus zurück in die Mitte. Jedes Gerät merkt sich, welche Ansicht zuletzt an war. Ein altes Tablet entlastet das nicht, dafür gibt es `leistung: niedrig`.
 
+### Wie schnell es lädt
+
+Beim ersten Öffnen lädt und baut die Karte das Modell, das dauert je nach Größe und Gerät einige Sekunden. Danach behält sie die zuletzt gezeigten Modelle im Speicher, der Wechsel zurück geht dann viel schneller. Mit `leistung: niedrig` ist es neben dem sichtbaren nur eines, das spart Arbeitsspeicher. Spielst du ein neues Modell ein, merkt die Karte das beim nächsten Wechsel und lädt es von selbst.
+
+Dauert das erste Laden zu lange, zeigt die Meldung, woran es liegt:
+
+- **„Modell wird geladen … %“ steht lange:** Die Verbindung bremst. Leg das Modell gepackt ab (`.glb.gz`) und nimm kleinere Bilder als Texturen.
+- **„Modell wird aufgebaut“ steht lange:** Das Gerät bremst. Hier helfen weniger Dreiecke im Modell, vor allem bei Kleinteilen wie Steinen, Pflanzen und Möbelgestellen.
+
 ### Wer zu Hause ist
 
 ```yaml
