@@ -1,1 +1,2 @@
-- Neu: Wetter und Jahreszeit ausprobieren. „Sonne“ antippen, dann „Wetter“: Regen, Gewitter, Schnee, Nebel und mehr, dazu Frühling bis Winter. Es ändert sich nur das Bild, „Jetzt“ oder das Schließen des Feldes bringt alles zurück
+- Neu: Offene Karten holen neue Modelle und eine neue YAML von selbst, sobald du bei „Hausmodelle“ auf „Aktualisieren“ tippst oder ein Modell hochlädst. Etage und Blick bleiben. Dafür brauchst du die Integration HA Live Twin Core ab 0.5.0
+- Scheitert das Nachladen eines neuen Modells, zeigt die Karte weiter das bisherige

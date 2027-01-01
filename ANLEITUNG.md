@@ -67,7 +67,14 @@ Die fertige Adresse steht beim Zahnrad der Integration.
 - **Ohne Freigabe:** Du kannst die Datei auch selbst nach `/config/live_twin/` legen.
 - `!secret` und `!include` gehen darin nicht.
 
-Lade nach dem Update das Dashboard neu.
+#### Neue Dateien kommen von selbst
+
+Mit der Integration ab 0.5.0 holen sich offene Karten neue Modelle und eine neue YAML selbst, sobald du bei „Hausmodelle“ auf „Aktualisieren“ tippst oder ein Modell hochlädst. Etage und Blick bleiben, das alte Modell bleibt bedienbar, bis das neue geladen ist.
+
+- **Gerade in Benutzung:** Die Karte wartet, bis sie etwa zehn Sekunden niemand berührt und kein Blatt offen ist, höchstens rund zwei Minuten.
+- **Fehler in der neuen YAML:** Die bisherige läuft weiter, unten steht kurz ein Hinweis. Den genauen Grund siehst du, wenn du die Seite neu lädst.
+- **Von Hand kopiert:** Dateien, die du selbst nach `/config/live_twin/` legst, meldet die Integration nicht. Ein Modell kommt dann beim nächsten Etagenwechsel, eine YAML beim Neuladen der Seite.
+- **YAML im Dashboard:** Hier kommen nur die Modelle von selbst. Änderungen an der YAML übernimmt das Dashboard wie gewohnt.
 
 ### Updates und alte Fassungen
 
@@ -635,7 +642,7 @@ jahreszeiten:
 | Ein Block tut gar nichts | Schreibfehler im Feldnamen oder falsch eingerückt. Unbekannte Felder übergeht die Karte ohne Meldung |
 | „Datei liegt nicht in /config/live_twin …“ | Die Integration ist nicht eingerichtet, oder das Modell heißt dort anders als in der YAML |
 | „Modell nicht geladen (HTTP 404)“ | Nur bei `/local/…`: Pfad oder Dateiname falsch. `/local/` heißt `/config/www/` |
-| Noch das alte Modell | Seite neu laden. Bei `/local/…` zusätzlich `?v=` hochzählen |
+| Noch das alte Modell | Von Hand kopiert oder Integration älter als 0.5.0: Etage wechseln oder Seite neu laden. Bei `/local/…` zusätzlich `?v=` hochzählen |
 | Symbol sitzt falsch | Y und Z vertauscht oder das Minus vergessen, siehe [Abschnitt 2](#2-objektnamen-und-koordinaten-finden) |
 | Lampe leuchtet nicht | Objektname prüfen. Bei `switch` fehlt `leuchten: true` |
 | Raum lässt sich nicht antippen | Sein Boden steht weder unter `waerme` noch unter `licht.raeume`. Mit `bereiche: true` fehlt der passende Bereich |
