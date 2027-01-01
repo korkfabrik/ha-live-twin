@@ -1,2 +1,1 @@
-- Neu: Die Karte zeigt Modelle ohne Normalen richtig an, auch mit Sonnenschatten, Lampenlicht und Schnee. Bisher wurden sie schwarz. So exportierte Modelle sind oft deutlich kleiner und laden schneller
-- Modelle mit Normalen sehen aus wie bisher, umstellen musst du nichts
+- Neu: Fenster und Türen schwenken im Modell auf, sobald der Kontakt „offen“ meldet. Dreh-Kipp-Sensoren zeigen auch gekippte Fenster. Dafür braucht dein Modell je Flügel ein eigenes Objekt mit dem Ursprung am Scharnier, mehr unter „Rollläden, Tore, Fenster und Türen“ in der Anleitung

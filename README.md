@@ -24,7 +24,7 @@
 | ⚡ [Strom](ANLEITUNG.md#9-strom) | Woher er kommt, wohin er geht und was gerade am meisten braucht |
 | 🚨 [Alarm](ANLEITUNG.md#8-rauch-kohlenmonoxid-wasser) | Rauch, Kohlenmonoxid und Wasser direkt am Einbauort |
 | 🔧 [Geräte](ANLEITUNG.md#7-geräte-und-störungen) | Datenblatt, Handbuch, Wartung, leere Batterien und Ausfälle |
-| 🪟 [Rollläden und Tore](ANLEITUNG.md#6-rollläden-und-tore) | Fahren im Modell mit |
+| 🪟 [Rollläden, Tore, Fenster und Türen](ANLEITUNG.md#6-rollläden-tore-fenster-und-türen) | Fahren und schwenken im Modell mit |
 | 🌙 [Gute Nacht](ANLEITUNG.md#12-gute-nacht-und-rückfragen) | Zeigt, was noch offen ist, und schaltet den Rest auf einmal aus |
 | 🕙 [Ruheansicht](ANLEITUNG.md#10-ruheansicht-fürs-wandtablet) | Große Uhr, bis jemand das Tablet berührt |
 

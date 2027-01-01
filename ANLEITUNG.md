@@ -11,7 +11,7 @@ Fang mit dem kleinsten Stück an und häng Block für Block an. Jeder Block ist 
 3. [Lampen und Schalter](#3-lampen-und-schalter)
 4. [Symbole und Messwerte](#4-symbole-und-messwerte)
 5. [Räume und Wärmekarte](#5-räume-und-wärmekarte)
-6. [Rollläden und Tore](#6-rollläden-und-tore)
+6. [Rollläden, Tore, Fenster und Türen](#6-rollläden-tore-fenster-und-türen)
 7. [Geräte und Störungen](#7-geräte-und-störungen)
 8. [Rauch, Kohlenmonoxid, Wasser](#8-rauch-kohlenmonoxid-wasser)
 9. [Strom](#9-strom)
@@ -315,7 +315,7 @@ raeume:
   - { boden: eg_boden_kueche, geraete: [light.beispiel_stehlampe, media_player.beispiel_radio] }
 ```
 
-## 6. Rollläden und Tore
+## 6. Rollläden, Tore, Fenster und Türen
 
 ```yaml
 rolllaeden:
@@ -325,6 +325,30 @@ tore:
 ```
 
 Beide müssen im Modell eigene Teile sein. Ein Rollladen wird zu seinem Ursprung hin zusammengeschoben, der Ursprung gehört also an die Oberkante. Beim Tor liegt er ebenfalls oben. Ein Tor geht auch mit einem `binary_sensor`.
+
+### Fenster und Türen schwenken auf
+
+Meldet der Kontakt „offen“, geht der Flügel im Modell sichtbar auf, auf der Etage und im ganzen Haus.
+
+```yaml
+fluegel:
+  - entity: binary_sensor.beispiel_fenster_kueche
+    objekt: [eg_fluegel_kueche, eg_fluegel_kueche_glas]   # Glas und Griff gehen mit
+  - entity: binary_sensor.beispiel_haustuer
+    objekt: eg_haustuer
+    winkel: -80
+```
+
+| Feld | Bedeutung | Ohne Angabe |
+|---|---|---|
+| `objekt` | Flügel im Modell oder Liste. Das erste Teil bestimmt das Scharnier | Pflicht |
+| `entity` | Fenster- oder Türkontakt, Dreh-Kipp-Sensor oder `cover` | Pflicht |
+| `winkel` | wie weit er aufgeht, in Grad. Geht er zur falschen Seite auf, setz ein Minus davor | 75 |
+
+- **Im Modell:** Jeder Flügel ist ein eigenes Objekt, geschlossen gezeichnet, und der Ursprung des ersten Teils sitzt an der Scharnierkante. Sitzt er woanders, bleibt der Flügel stehen und die Diagnose nennt ihn unter „Flügel ohne Scharnier“. Zweiflügelige Fenster bekommen zwei Einträge, gern mit demselben Kontakt.
+- **Gekippt** zeigt die Karte, wenn der Sensor `tilted` oder `gekippt` meldet. Ein einfacher Kontakt kennt nur offen und zu.
+- **Fällt der Sensor aus,** bleibt der Flügel in der letzten bekannten Stellung.
+- **Lampenlicht** rechnet weiter mit geschlossenen Flügeln, es fällt also nicht durch die offene Tür. Der Sonnenschatten wandert mit.
 
 ## 7. Geräte und Störungen
 

@@ -80,6 +80,8 @@ rolllaeden:
   - { objekt: eg_rollladen_wohnen, entity: cover.beispiel_rollladen }
 tore:
   - { objekt: garage_tor, entity: binary_sensor.beispiel_tor, winkel: 84, einschub: 1.5 }
+fluegel:                    # schwenken auf, sobald der Kontakt „offen“ meldet. Ursprung am Scharnier
+  - { objekt: [og_fluegel_schlafen, og_fluegel_schlafen_glas], entity: binary_sensor.beispiel_fenster_schlafen, winkel: 75 }
 
 leckagen:                  # Ort über x, y, z oder über 'objekt' aus dem Modell
   - { etage: eg, entity: binary_sensor.beispiel_leck, name: Spüle, x: 2.6, "y": 0.1, z: 1.4 }
