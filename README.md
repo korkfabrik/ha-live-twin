@@ -19,7 +19,7 @@
 |---|---|
 | 💡 [Lampen](ANLEITUNG.md#3-lampen-und-schalter) | Im Modell antippen und schalten. Das Licht fällt auf Wände und Böden, mit Schatten |
 | 🏠 [Räume](ANLEITUNG.md#5-räume-und-wärmekarte) | Raum antippen: Lichter, Helligkeit, Rollläden und Geräte. Dazu die Wärmekarte |
-| ☀️ [Sonne](ANLEITUNG.md#13-aussehen-und-alte-tablets) | Echter Sonnenstand mit Schatten, der ganze Tag im Zeitraffer |
+| ☀️ [Sonne](ANLEITUNG.md#13-aussehen-und-alte-tablets) | Echter Sonnenstand mit Schatten, der ganze Tag im Zeitraffer. Wetter und Jahreszeit zum Ausprobieren |
 | 🌧️ [Wetter](ANLEITUNG.md#11-wetter) | Regen, Schnee, Nebel und Gewitter am Haus, deine Wetterstation geht vor |
 | ⚡ [Strom](ANLEITUNG.md#9-strom) | Woher er kommt, wohin er geht und was gerade am meisten braucht |
 | 🚨 [Alarm](ANLEITUNG.md#8-rauch-kohlenmonoxid-wasser) | Rauch, Kohlenmonoxid und Wasser direkt am Einbauort |

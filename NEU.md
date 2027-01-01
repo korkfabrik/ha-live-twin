@@ -1,1 +1,1 @@
-- Neu: Fenster und Türen schwenken im Modell auf, sobald der Kontakt „offen“ meldet. Dreh-Kipp-Sensoren zeigen auch gekippte Fenster. Dafür braucht dein Modell je Flügel ein eigenes Objekt mit dem Ursprung am Scharnier, mehr unter „Rollläden, Tore, Fenster und Türen“ in der Anleitung
+- Neu: Wetter und Jahreszeit ausprobieren. „Sonne“ antippen, dann „Wetter“: Regen, Gewitter, Schnee, Nebel und mehr, dazu Frühling bis Winter. Es ändert sich nur das Bild, „Jetzt“ oder das Schließen des Feldes bringt alles zurück

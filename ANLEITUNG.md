@@ -511,6 +511,16 @@ wetter:
 - Bei `leistung: niedrig` fällt nichts, und Schnee bleibt nicht liegen. Fallenden Regen und Schnee schaltet `bewegung: true` wieder ein.
 - Bei „Bewegung reduzieren“ am Gerät fällt ebenfalls nichts.
 
+### Wetter und Jahreszeit ausprobieren
+
+Du willst Schnee im Juli sehen? Tipp auf „Sonne“ und dann auf „Wetter“, oder im Wetterblatt auf „Anderes Wetter ausprobieren“. Dort wählst du klar, Wolken, Nebel, Regen, Guss, Gewitter oder Schnee, dazu Frühling, Sommer, Herbst oder Winter. Die Uhrzeit stellst du wie gewohnt auf der Kurve.
+
+- Regen, Schnee und Nebel siehst du in der Übersicht, auf den Etagen nur das veränderte Licht.
+- Die Jahreszeit stellt das Datum um: Sonne, Mond und Garten passen dann zusammen. Der Garten braucht dafür `jahreszeiten`.
+- Es ändert sich nur das Bild. Der Wetterknopf zeigt weiter das echte Wetter, geschaltet wird nichts.
+- „Echt“ holt das echte Wetter zurück, „Jetzt“ auch Datum und Uhrzeit. Schließt du das Feld oder kommt die Ruheansicht, ist ebenfalls alles wieder echt.
+- Ohne `wetter` in der YAML heißt der Knopf „Jahreszeit“ und zeigt nur diese. Bei `leistung: niedrig` bleibt kein Schnee liegen.
+
 ## 12. Gute Nacht und Rückfragen
 
 ![Seite „Gute Nacht“ mit offenem Fenster und einer Liste, was ausgeht](bilder/nacht.png)
